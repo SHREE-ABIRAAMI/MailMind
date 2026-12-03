@@ -10,6 +10,7 @@ import {
   GitCommitHorizontal,
   Inbox,
   LayoutDashboard,
+  LineChart,
   MailCheck,
   Menu,
   RefreshCw,
@@ -41,6 +42,7 @@ const navItems = [
   { to: "/applications", label: "Applications", icon: ClipboardList },
   { to: "/timeline", label: "Recruitment Timeline", icon: GitCommitHorizontal },
   { to: "/schedule", label: "Schedule & Reminders", icon: CalendarClock },
+  { to: "/analytics", label: "Analytics", icon: LineChart },
   { to: "/jobs", label: "Job Discovery", icon: Briefcase },
   { to: "/recommended", label: "Recommended Jobs", icon: Sparkles },
   { to: "/profile", label: "Candidate Profile", icon: UserCheck },
@@ -71,7 +73,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
         </div>
         <div>
           <span className="block text-base font-bold tracking-tight text-white">MailMind</span>
-          <span className="block text-[11px] text-slate-400">Phase 6 • Schedule &amp; Reminders</span>
+          <span className="block text-[11px] text-slate-400">Phase 7 • Full Intelligence Platform</span>
         </div>
       </div>
 

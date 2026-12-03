@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
+import { AnalyticsPage } from "../pages/AnalyticsPage";
 import { ApplicationsPage } from "../pages/ApplicationsPage";
 import { CategoriesPage } from "../pages/CategoriesPage";
 import { JobDiscoveryPage } from "../pages/JobDiscoveryPage";
@@ -365,5 +366,98 @@ describe("MailMind Dashboard UI", () => {
     expect(await screen.findByText("System Design Interview")).toBeInTheDocument();
     expect(screen.getByText(/Atlassian — Backend Engineer/)).toBeInTheDocument();
     expect(screen.getByText(/Assessments, Interviews & Reminders/i)).toBeInTheDocument();
+  });
+
+  it("renders Analytics dashboard page with readiness and source metrics", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockImplementation((url: string) => {
+        if (url.includes("/system/status")) {
+          return Promise.resolve({
+            ok: true,
+            json: async () => ({
+              status: "ok",
+              phase: 7,
+              app_env: "development",
+              database_ok: true,
+              database_dialect: "sqlite",
+              gmail_oauth_configured: false,
+              gmail_connected: false,
+              email_classifier_ready: true,
+              recruitment_classifier_ready: true,
+              enabled_job_sources: 5,
+              active_scheduler_jobs: ["scheduled_job_discovery_sync", "scheduled_reminder_dispatch"],
+              checked_at: new Date().toISOString(),
+            }),
+          });
+        }
+        return Promise.resolve({
+          ok: true,
+          json: async () => ({
+            generated_at: new Date().toISOString(),
+            user_timezone: "UTC",
+            email_summary: {
+              total_emails: 12,
+              unread_emails: 3,
+              uncertain_emails: 1,
+              corrected_emails: 1,
+              recruitment_emails: 4,
+              uncertainty_rate_pct: 8.3,
+              correction_rate_pct: 8.3,
+            },
+            email_time_series: [{ date: "2026-12-03", total_emails: 12, recruitment_emails: 4 }],
+            category_breakdown: [{ slug: "recruitment", name: "Recruitment", count: 4 }],
+            application_total: 3,
+            application_status_counts: { Applied: 2, "Interview Scheduled": 1 },
+            conversion_funnel: [
+              { stage: "Tracked", count: 3, percentage_of_total: 100 },
+              { stage: "Applied", count: 3, percentage_of_total: 100 },
+            ],
+            response_latency: {
+              measured_applications: 2,
+              avg_first_response_hours: 14.5,
+              median_first_response_hours: 14.5,
+              min_first_response_hours: 10.0,
+              max_first_response_hours: 19.0,
+            },
+            source_effectiveness: [
+              {
+                source_slug: "remotive",
+                source_name: "Remotive",
+                total_listings: 10,
+                active_listings: 10,
+                avg_match_score: 82.0,
+                linked_applications: 2,
+              },
+            ],
+            top_skill_gaps: [{ skill: "Kubernetes", missing_count: 5, matched_count: 1 }],
+            schedule_metrics: {
+              total_assessments: 1,
+              completed_assessments: 1,
+              overdue_assessments: 0,
+              total_interviews: 2,
+              completed_interviews: 1,
+              rescheduled_interviews: 0,
+              cancelled_interviews: 0,
+              overdue_interviews: 0,
+              pending_reminders: 1,
+              sent_reminders: 1,
+              unread_notifications: 0,
+            },
+          }),
+        });
+      })
+    );
+
+    render(
+      <MemoryRouter>
+        <AnalyticsPage />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText(/Recruitment Analytics & Data Insights/i)).toBeInTheDocument();
+    expect(screen.getByText("14.5h")).toBeInTheDocument();
+    expect(screen.getByText("Remotive")).toBeInTheDocument();
+    expect(screen.getByText(/Platform Readiness Diagnostics \(Phase 7\)/i)).toBeInTheDocument();
   });
 });

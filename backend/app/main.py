@@ -4,9 +4,10 @@ from contextlib import asynccontextmanager
 import logging
 
 from apscheduler.schedulers.background import BackgroundScheduler
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.v1.analytics import router as analytics_router
 from app.api.v1.applications import router as applications_router
 from app.api.v1.auth_gmail import router as gmail_auth_router
 from app.api.v1.dashboard import router as dashboard_router
@@ -28,7 +29,7 @@ logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
-async def lifespan(_app: FastAPI):
+async def lifespan(app_instance: FastAPI):
     configure_logging()
     settings = get_settings()
     db = SessionLocal()
@@ -63,6 +64,7 @@ async def lifespan(_app: FastAPI):
             replace_existing=True,
         )
         scheduler.start()
+    app_instance.state.scheduler = scheduler
 
     logger.info("MailMind API initialized (env=%s)", settings.APP_ENV)
     try:
@@ -89,9 +91,17 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    @app.middleware("http")
+    async def add_security_headers(request: Request, call_next):
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        return response
+
     @app.get("/health", tags=["Health"])
     def health_check() -> dict:
-        return {"status": "ok", "service": "mailmind-api", "phase": 6}
+        return {"status": "ok", "service": "mailmind-api", "phase": 7}
 
     app.include_router(gmail_auth_router, prefix=settings.API_V1_PREFIX)
     app.include_router(sync_router, prefix=settings.API_V1_PREFIX)
@@ -100,6 +110,7 @@ def create_app() -> FastAPI:
     app.include_router(recruitment_router, prefix=settings.API_V1_PREFIX)
     app.include_router(applications_router, prefix=settings.API_V1_PREFIX)
     app.include_router(schedule_router, prefix=settings.API_V1_PREFIX)
+    app.include_router(analytics_router, prefix=settings.API_V1_PREFIX)
     # Register matching_router before jobs_router so /jobs/recommended matches before /jobs/{job_id}
     app.include_router(matching_router, prefix=settings.API_V1_PREFIX)
     app.include_router(jobs_router, prefix=settings.API_V1_PREFIX)

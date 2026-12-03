@@ -25,6 +25,10 @@ import type {
   PaginatedExtractions,
 } from "../types/recruitment";
 import type {
+  AnalyticsOverview,
+  SystemReadiness,
+} from "../types/analytics";
+import type {
   ApplicationDetail,
   ApplicationStatus,
   PaginatedApplications,
@@ -520,5 +524,17 @@ export const mailmindApi = {
     requestJson<{ marked_read: number }>(`${API_BASE}/schedule/notifications/read-all`, {
       method: "POST",
     }),
+
+  // Phase 7: Analytics & System Readiness
+  getAnalyticsOverview: (days = 30) =>
+    requestJson<AnalyticsOverview>(`${API_BASE}/analytics/overview?days=${days}`),
+
+  getAnalyticsExportUrl: (
+    dataset: "applications" | "jobs" | "schedule" | "summary",
+    format: "csv" | "json"
+  ) => `${API_BASE}/analytics/export?dataset=${dataset}&format=${format}`,
+
+  getSystemStatus: () =>
+    requestJson<SystemReadiness>(`${API_BASE}/system/status`),
 };
 

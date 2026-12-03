@@ -4,6 +4,7 @@ import { ApplicationDetailDrawer } from "./components/ApplicationDetailDrawer";
 import { EmailDetailDrawer } from "./components/EmailDetailDrawer";
 import { JobDetailDrawer } from "./components/JobDetailDrawer";
 import { AppLayout } from "./layouts/AppLayout";
+import { AnalyticsPage } from "./pages/AnalyticsPage";
 import { ApplicationsPage } from "./pages/ApplicationsPage";
 import { CategoriesPage } from "./pages/CategoriesPage";
 import { InboxPage } from "./pages/InboxPage";
@@ -175,6 +176,7 @@ export const App: React.FC = () => {
               />
             }
           />
+          <Route path="/analytics" element={<AnalyticsPage />} />
           <Route
             path="/settings"
             element={

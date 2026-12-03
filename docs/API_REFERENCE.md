@@ -70,3 +70,8 @@ Interactive OpenAPI docs: `http://127.0.0.1:8000/docs`
 - `GET /api/v1/schedule/reminders`, `POST /api/v1/schedule/reminders`, `POST /api/v1/schedule/reminders/{id}/dismiss`, `POST /api/v1/schedule/reminders/dispatch` — List/create/dismiss reminders and run duplicate-safe overdue + due-reminder sweep.
 - `GET /api/v1/schedule/notifications`, `POST /api/v1/schedule/notifications/{id}/read`, `POST /api/v1/schedule/notifications/read-all` — Inspect and mark in-app notifications read.
 
+## Analytics, Exports & System Readiness (`/api/v1`)
+- `GET /api/v1/analytics/overview?days=30` — Database-backed email trends, conversion funnel, first-response latency, source effectiveness, skill gaps, and schedule adherence metrics.
+- `GET /api/v1/analytics/export?dataset=applications|jobs|schedule|summary&format=csv|json` — Downloadable CSV or formatted JSON reports.
+- `GET /api/v1/system/status` — Non-sensitive production readiness diagnostics across DB, Gmail OAuth, ML artifacts, job sources, and APScheduler tasks.
+
