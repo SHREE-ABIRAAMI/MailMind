@@ -1,0 +1,13 @@
+{
+  "component": "MailMind Context-Aware Recruitment Extractor v1.0",
+  "cases": 3,
+  "entity_metrics": {
+    "true_positives": 11,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0
+  },
+  "datetime_accuracy": 1.0
+}

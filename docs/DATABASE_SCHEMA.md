@@ -29,3 +29,7 @@ All tables use UUID string primary keys (except integer `email_categories`), exp
 17. **`user_skills`** — Individual candidate skills with proficiency and years used (`user_id` FK, `skill_name`, `proficiency`, `years_used`), unique on `(user_id, skill_name)`.
 18. **`job_matching_results`** — Persisted explainable relevance scores (`overall_score`, `skill_score`, `role_similarity_score`, `experience_score`, `location_score`, `qualification_score`, `matched_skills_json`, `missing_required_skills_json`, `missing_preferred_skills_json`, `factor_breakdown_json`, `explanation_text`), unique on `(user_id, job_listing_id)`.
 
+## Phase 4 Tables
+
+19. **`extraction_records`** — Recruitment intent & structured entity extraction per email (`email_id` unique FK, `intent_family`, `recruitment_intent`, `intent_confidence`, `recruitment_stage`, `extracted_fields_json`, `evidence_spans_json`, `field_confidence_json`, `thread_context_used`, `user_verified`, `corrected_fields_json`, `correction_notes`, `verified_at`).
+

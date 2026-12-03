@@ -5,6 +5,7 @@ import { CategoriesPage } from "../pages/CategoriesPage";
 import { JobDiscoveryPage } from "../pages/JobDiscoveryPage";
 import { OverviewPage } from "../pages/OverviewPage";
 import { RecommendedJobsPage } from "../pages/RecommendedJobsPage";
+import { RecruitmentIntelPage } from "../pages/RecruitmentIntelPage";
 import type { Category, DashboardOverview } from "../types/email";
 
 const sampleCategories: Category[] = [
@@ -159,5 +160,62 @@ describe("MailMind Dashboard UI", () => {
     expect(await screen.findByText("Python Backend Engineer")).toBeInTheDocument();
     expect(screen.getByText("86.5% Relevance")).toBeInTheDocument();
     expect(screen.getByText(/not hiring probability/i)).toBeInTheDocument();
+  });
+
+  it("renders Recruitment Intelligence page with extracted records", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          items: [
+            {
+              id: "ext-1",
+              email_id: "email-1",
+              source_email_subject: "Technical Interview Round 1 - Backend Engineer",
+              source_email_sender: "Razorpay <anjali@razorpay.com>",
+              source_email_received_at: new Date().toISOString(),
+              model_version: "mailmind-recruit-clf-v1.0",
+              intent_family: "interview",
+              recruitment_intent: "technical_interview_invitation",
+              intent_confidence: 0.91,
+              recruitment_stage: "Technical Interview",
+              extracted_fields: { company_name: "Razorpay", job_role: "Backend Engineer" },
+              effective_fields: {
+                company_name: "Razorpay",
+                job_role: "Backend Engineer",
+                interview_date: "2026-12-14",
+                interview_time: "15:00",
+                timezone: "IST",
+                required_next_action: "Join Google Meet at scheduled time.",
+              },
+              evidence_spans: { company_name: { snippet: "Razorpay", source: "sender" } },
+              field_confidence: { company_name: 0.9 },
+              thread_context_used: false,
+              user_verified: false,
+              corrected_fields: null,
+              correction_notes: null,
+              verified_at: null,
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString(),
+            },
+          ],
+          total: 1,
+          page: 1,
+          page_size: 15,
+          total_pages: 1,
+        }),
+      })
+    );
+
+    render(
+      <MemoryRouter>
+        <RecruitmentIntelPage onSelectEmail={vi.fn()} />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText("Technical Interview")).toBeInTheDocument();
+    expect(screen.getByText("Razorpay")).toBeInTheDocument();
+    expect(screen.getByText("Backend Engineer")).toBeInTheDocument();
   });
 });

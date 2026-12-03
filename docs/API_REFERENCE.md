@@ -44,3 +44,11 @@ Interactive OpenAPI docs: `http://127.0.0.1:8000/docs`
 - `GET /api/v1/jobs/{job_id}/analysis` — Structured JD requirement breakdown (mandatory vs. preferred skills, experience, education, responsibilities).
 - `GET /api/v1/ml/job-matching-evaluation` — Offline benchmark metrics for JD skill extraction and ranking NDCG.
 
+## Recruitment Email Understanding & Extraction (`/api/v1`)
+- `GET /api/v1/recruitment/extractions` — Paginated extracted recruitment intelligence with source email reference, evidence spans, and verification status.
+- `GET /api/v1/recruitment/extractions/{extraction_id}` — Detailed extraction record.
+- `POST /api/v1/recruitment/extractions/{extraction_id}/correct` — Save user review/correction while preserving raw ML extraction output.
+- `POST /api/v1/recruitment/emails/{email_id}/extract` — Classify recruitment intent and extract entities for a single email.
+- `POST /api/v1/recruitment/extract-all` — Batch-extract all recruitment-classified emails.
+- `GET /api/v1/ml/recruitment-evaluation` — Offline evaluation metrics for the 14-intent classifier and entity/date extractor.
+

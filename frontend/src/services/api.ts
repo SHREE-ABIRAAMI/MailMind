@@ -20,6 +20,10 @@ import type {
   PaginatedRecommendations,
   UserProfile,
 } from "../types/matching";
+import type {
+  ExtractionRecord,
+  PaginatedExtractions,
+} from "../types/recruitment";
 
 const API_BASE = "/api/v1";
 
@@ -207,5 +211,44 @@ export const mailmindApi = {
 
   getJobAnalysis: (jobId: string) =>
     requestJson<JobAnalysis>(`${API_BASE}/jobs/${encodeURIComponent(jobId)}/analysis`),
+
+  // Phase 4: Recruitment Intent & Entity Extraction
+  getExtractions: (params: {
+    page?: number;
+    page_size?: number;
+    intent?: string;
+    verified_only?: boolean;
+    search?: string;
+  }) => {
+    const sp = new URLSearchParams();
+    if (params.page) sp.set("page", String(params.page));
+    if (params.page_size) sp.set("page_size", String(params.page_size));
+    if (params.intent) sp.set("intent", params.intent);
+    if (params.verified_only !== undefined) sp.set("verified_only", String(params.verified_only));
+    if (params.search) sp.set("search", params.search);
+    return requestJson<PaginatedExtractions>(`${API_BASE}/recruitment/extractions?${sp.toString()}`);
+  },
+
+  extractAllRecruitment: () =>
+    requestJson<{ processed: number; extracted: number; skipped: number }>(
+      `${API_BASE}/recruitment/extract-all`,
+      { method: "POST" }
+    ),
+
+  correctExtraction: (
+    extractionId: string,
+    payload: {
+      corrected_fields: Record<string, unknown>;
+      recruitment_stage?: string;
+      correction_notes?: string;
+    }
+  ) =>
+    requestJson<ExtractionRecord>(
+      `${API_BASE}/recruitment/extractions/${encodeURIComponent(extractionId)}/correct`,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    ),
 };
 

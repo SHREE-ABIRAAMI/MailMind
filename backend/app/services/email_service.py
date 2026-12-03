@@ -162,7 +162,7 @@ def classify_email_record(
         }
     )
     primary_cat = categories_by_slug.get(prediction.primary_slug) or categories_by_slug["others"]
-    return repo.save_classification_result(
+    res = repo.save_classification_result(
         email_id=email.id,
         model_version=prediction.model_version,
         primary_category_id=primary_cat.id,
@@ -171,6 +171,16 @@ def classify_email_record(
         is_uncertain=prediction.is_uncertain,
         explanation=prediction.explanation,
     )
+    if prediction.primary_slug == "recruitment" or any(
+        lbl.get("slug") == "recruitment" for lbl in prediction.predicted_labels
+    ):
+        try:
+            from app.services.extraction_service import process_recruitment_email
+
+            process_recruitment_email(repo.db, email)
+        except Exception as exc:
+            logger.warning("Recruitment extraction skipped for %s: %s", email.id, type(exc).__name__)
+    return res
 
 
 def sync_gmail_account_sync(
@@ -423,6 +433,13 @@ def apply_email_correction(
     )
     refreshed = repo.get_email_by_id(email.id)
     assert refreshed is not None
+    if target_cat.slug == "recruitment" or "recruitment" in labels_to_save:
+        try:
+            from app.services.extraction_service import process_recruitment_email
+
+            process_recruitment_email(db, refreshed)
+        except Exception as exc:
+            logger.warning("Recruitment extraction skipped after correction for %s: %s", email.id, type(exc).__name__)
     return serialize_email_detail(refreshed, categories_by_slug)
 
 
@@ -496,3 +513,4 @@ def get_dashboard_overview(db: Session, settings: Settings) -> DashboardOverview
         recent_emails=recent_emails,
         latest_sync=latest_sync,
     )
+

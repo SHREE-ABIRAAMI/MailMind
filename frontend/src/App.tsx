@@ -11,6 +11,7 @@ import { MlInsightsPage } from "./pages/MlInsightsPage";
 import { OverviewPage } from "./pages/OverviewPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { RecommendedJobsPage } from "./pages/RecommendedJobsPage";
+import { RecruitmentIntelPage } from "./pages/RecruitmentIntelPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { mailmindApi } from "./services/api";
 import type { Category, DashboardOverview } from "./types/email";
@@ -114,6 +115,10 @@ export const App: React.FC = () => {
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/preferences" element={<JobPreferencesPage />} />
           <Route path="/ml-insights" element={<MlInsightsPage />} />
+          <Route
+            path="/recruitment"
+            element={<RecruitmentIntelPage onSelectEmail={setSelectedEmailId} />}
+          />
           <Route
             path="/settings"
             element={

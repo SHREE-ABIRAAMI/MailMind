@@ -12,6 +12,7 @@ from app.api.v1.dashboard import router as dashboard_router
 from app.api.v1.emails import router as emails_router
 from app.api.v1.jobs import router as jobs_router
 from app.api.v1.matching import router as matching_router
+from app.api.v1.recruitment import router as recruitment_router
 from app.api.v1.sync import router as sync_router
 from app.core.config import get_settings
 from app.core.logging import configure_logging
@@ -79,12 +80,13 @@ def create_app() -> FastAPI:
 
     @app.get("/health", tags=["Health"])
     def health_check() -> dict:
-        return {"status": "ok", "service": "mailmind-api", "phase": 3}
+        return {"status": "ok", "service": "mailmind-api", "phase": 4}
 
     app.include_router(gmail_auth_router, prefix=settings.API_V1_PREFIX)
     app.include_router(sync_router, prefix=settings.API_V1_PREFIX)
     app.include_router(emails_router, prefix=settings.API_V1_PREFIX)
     app.include_router(dashboard_router, prefix=settings.API_V1_PREFIX)
+    app.include_router(recruitment_router, prefix=settings.API_V1_PREFIX)
     # Register matching_router before jobs_router so /jobs/recommended matches before /jobs/{job_id}
     app.include_router(matching_router, prefix=settings.API_V1_PREFIX)
     app.include_router(jobs_router, prefix=settings.API_V1_PREFIX)

@@ -3,6 +3,7 @@ import { NavLink } from "react-router-dom";
 import {
   BarChart3,
   Briefcase,
+  FileSearch,
   Inbox,
   LayoutDashboard,
   MailCheck,
@@ -28,6 +29,7 @@ const navItems = [
   { to: "/", label: "Overview", icon: LayoutDashboard },
   { to: "/inbox", label: "Email Inbox", icon: Inbox },
   { to: "/categories", label: "Email Categories", icon: Tags },
+  { to: "/recruitment", label: "Recruitment Intel", icon: FileSearch },
   { to: "/jobs", label: "Job Discovery", icon: Briefcase },
   { to: "/recommended", label: "Recommended Jobs", icon: Sparkles },
   { to: "/profile", label: "Candidate Profile", icon: UserCheck },
@@ -52,7 +54,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
         </div>
         <div>
           <span className="block text-base font-bold tracking-tight text-white">MailMind</span>
-          <span className="block text-[11px] text-slate-400">Phase 3 • Discovery &amp; Matching</span>
+          <span className="block text-[11px] text-slate-400">Phase 4 • Recruitment Intel</span>
         </div>
       </div>
 

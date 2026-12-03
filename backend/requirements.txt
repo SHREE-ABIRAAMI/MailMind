@@ -21,4 +21,5 @@ pytest>=8.3.3
 pytest-asyncio>=0.24.0
 rapidfuzz>=3.10.0
 apscheduler>=3.10.4
+dateparser>=1.2.0
 
