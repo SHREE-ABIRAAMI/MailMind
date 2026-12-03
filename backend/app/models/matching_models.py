@@ -95,3 +95,4 @@ class JobMatchingResult(Base):
     )
 
     job_listing = relationship("JobListing")
+

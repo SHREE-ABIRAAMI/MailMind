@@ -113,3 +113,4 @@ def get_recruitment_evaluation() -> Dict[str, Any]:
             else None
         ),
     }
+

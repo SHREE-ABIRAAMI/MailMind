@@ -379,3 +379,4 @@ def save_user_preferences(
         auto_sync_enabled=payload.auto_sync_enabled,
     )
     return serialize_preferences(pref)
+

@@ -288,3 +288,4 @@ def analyze_single_job(db: Session, job_id: str) -> JobAnalysisOut:
         responsibilities=analyzed.responsibilities,
         has_explicit_mandatory_split=analyzed.has_explicit_mandatory_split,
     )
+

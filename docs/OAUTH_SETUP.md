@@ -43,3 +43,4 @@ GOOGLE_REDIRECT_URI=http://localhost:8000/api/v1/auth/gmail/callback
 ```
 
 Never commit `.env` or downloaded `client_secret_*.json` files to Git.
+

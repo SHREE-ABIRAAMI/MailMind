@@ -157,3 +157,4 @@ class UnifiedTimelineItemOut(BaseModel):
     round_number: Optional[int] = None
     source_email_id: Optional[str] = None
     notes: Optional[str] = None
+

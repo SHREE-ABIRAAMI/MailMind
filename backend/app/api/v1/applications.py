@@ -136,3 +136,4 @@ def get_linking_evaluation() -> Dict[str, Any]:
     if not path.exists():
         raise HTTPException(status_code=404, detail="Application linking evaluation report not found.")
     return json.loads(path.read_text(encoding="utf-8"))
+

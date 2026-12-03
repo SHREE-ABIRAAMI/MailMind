@@ -48,3 +48,4 @@ class ExtractBatchResponse(BaseModel):
     processed: int
     extracted: int
     skipped: int
+

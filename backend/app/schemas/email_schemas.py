@@ -141,3 +141,4 @@ class DashboardOverviewOut(BaseModel):
     category_distribution: List[CategoryDistributionItem]
     recent_emails: List[EmailSummaryOut]
     latest_sync: Optional[SyncLogOut] = None
+

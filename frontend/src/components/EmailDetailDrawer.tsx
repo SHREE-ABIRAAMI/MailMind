@@ -376,3 +376,4 @@ export const EmailDetailDrawer: React.FC<EmailDetailDrawerProps> = ({
     </div>
   );
 };
+

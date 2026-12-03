@@ -69,3 +69,4 @@ def client(db_session: Session, test_settings: Settings) -> Generator[TestClient
 
     with TestClient(app) as test_client:
         yield test_client
+

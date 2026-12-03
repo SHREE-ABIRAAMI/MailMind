@@ -84,3 +84,4 @@ def verify_signed_state(token: str, settings: Settings) -> Dict[str, Any]:
     if int(data.get("exp", 0)) < int(time.time()):
         raise SecurityError("Expired OAuth state token. Please restart Gmail connection.")
     return data
+

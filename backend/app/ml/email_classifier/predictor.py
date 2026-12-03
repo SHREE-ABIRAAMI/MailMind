@@ -117,3 +117,4 @@ def get_email_predictor(settings: Settings) -> EmailClassifierPredictor:
             uncertain_threshold=settings.CLASSIFICATION_UNCERTAIN_THRESHOLD,
         )
     return _predictor_cache
+

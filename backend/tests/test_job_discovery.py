@@ -275,3 +275,4 @@ def test_discover_endpoint_fault_isolation_freshness_and_preferences(client, db_
     pref_get = client.get("/api/v1/jobs/preferences")
     assert pref_get.status_code == 200
     assert pref_get.json()["preferred_locations"] == ["Bengaluru", "Remote"]
+

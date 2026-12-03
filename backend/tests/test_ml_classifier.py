@@ -51,3 +51,4 @@ def test_training_pipeline_leakage_free_and_inference(tmp_path) -> None:
     )
     assert sec_pred.primary_slug == "security"
     assert BUNDLE_PATH.parent.exists() or EVAL_PATH.parent.exists()
+

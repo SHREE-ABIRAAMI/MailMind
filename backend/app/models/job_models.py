@@ -200,3 +200,4 @@ class JobSyncLog(Base):
     )
 
     source: Mapped[Optional["JobSource"]] = relationship()
+

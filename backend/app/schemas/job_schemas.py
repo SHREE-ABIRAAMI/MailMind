@@ -125,3 +125,4 @@ class UserJobPreferenceUpdate(BaseModel):
     min_salary: Optional[float] = Field(default=None, ge=0)
     salary_currency: str = Field(default="INR", max_length=16)
     auto_sync_enabled: bool = True
+

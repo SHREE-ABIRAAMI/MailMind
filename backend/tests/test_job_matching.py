@@ -154,3 +154,4 @@ def test_profile_and_recommended_jobs_api_workflow(client, db_session, test_sett
     # Ensure job2 ID is still directly accessible via Phase 2 endpoint
     detail_resp = client.get(f"/api/v1/jobs/{job2.id}")
     assert detail_resp.status_code == 200
+

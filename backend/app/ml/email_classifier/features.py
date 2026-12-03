@@ -137,3 +137,4 @@ class EmailNumericFeatureExtractor(BaseEstimator, TransformerMixin):
                 ]
             )
         return np.asarray(rows, dtype=np.float64)
+

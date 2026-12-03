@@ -79,3 +79,4 @@ export interface JobAnalysis {
   responsibilities: string[];
   has_explicit_mandatory_split: boolean;
 }
+

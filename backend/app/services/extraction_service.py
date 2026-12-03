@@ -217,3 +217,4 @@ def apply_extraction_correction(
         },
     )
     return serialize_extraction(repo.get_by_id(updated.id) or updated)
+

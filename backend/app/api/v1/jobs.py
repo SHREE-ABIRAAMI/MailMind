@@ -142,3 +142,4 @@ def verify_job_freshness(job_id: str, db: Session = Depends(get_db)) -> JobListi
         return verify_job_listing_freshness(db, job_id)
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+

@@ -21,3 +21,4 @@ MailMind's Phase 3 matching engine ranks discovered job listings against the can
 Benchmark metrics stored in `ml_artifacts/job_matching_eval.json`:
 - **JD Skill Extraction:** Precision `1.0`, Recall `1.0`, F1 `1.0`, Mandatory/Preferred split accuracy `1.0` across labeled benchmark JDs.
 - **Ranking Relevance:** `NDCG@4 = 1.0` across ideal/good/partial/poor ground-truth pairs.
+

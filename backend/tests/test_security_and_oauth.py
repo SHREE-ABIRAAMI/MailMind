@@ -106,3 +106,4 @@ def test_gmail_callback_persists_encrypted_tokens_and_disconnects(
     assert disc_resp.status_code == 200
     assert disc_resp.json()["status"] == "disconnected"
     assert disc_resp.json()["connected"] is False
+

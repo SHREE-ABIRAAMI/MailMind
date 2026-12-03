@@ -95,3 +95,4 @@ class AdzunaIndiaAdapter(JobSourceAdapter):
                 )
             )
         return results
+

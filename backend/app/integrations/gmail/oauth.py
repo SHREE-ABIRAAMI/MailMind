@@ -211,3 +211,4 @@ def revoke_oauth_token(token: str) -> None:
         )
     except Exception as exc:
         logger.info("Non-fatal error revoking OAuth token: %s", type(exc).__name__)
+

@@ -84,3 +84,4 @@ class RemotiveAdapter(JobSourceAdapter):
                 )
             )
         return results
+

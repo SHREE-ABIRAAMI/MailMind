@@ -26,3 +26,4 @@ Evaluated on a group-isolated split (`StratifiedGroupKFold`, 140 samples, 112 tr
 2. **Date/Time Validation:** Uses `dateparser` anchored to each email's `received_at` timestamp in the detected timezone (`IST`, `UTC`, `EST`, `PST`, etc.) and converts to UTC ISO-8601 while preserving ambiguous-date flags.
 3. **Unknown Preservation:** Missing or unverified entities remain `null` (`None`) and are never fabricated.
 4. **Verbatim Evidence & Corrections:** Every extracted field stores its source (`subject`, `body`, `sender`, or `thread_context`) and verbatim text snippet in `evidence_spans_json`. User edits are stored in `corrected_fields_json` without overwriting raw ML extractions.
+

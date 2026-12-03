@@ -70,3 +70,4 @@ def get_recruitment_predictor() -> RecruitmentIntentPredictor:
     if _predictor is None:
         _predictor = RecruitmentIntentPredictor()
     return _predictor
+

@@ -181,3 +181,4 @@ if __name__ == "__main__":
     print("Selected recruitment model:", summary["selected_model"])
     for m in summary["baseline_comparison"]:
         print(f"  {m['model_name']}: intent_acc={m['intent_accuracy']}, family_acc={m['family_accuracy']}, macro_f1={m['macro_f1']}")
+

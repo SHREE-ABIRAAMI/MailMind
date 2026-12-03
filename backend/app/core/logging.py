@@ -43,3 +43,4 @@ def configure_logging(level: int = logging.INFO) -> None:
         for handler in root.handlers:
             handler.addFilter(SensitiveDataFilter())
     root.setLevel(level)
+

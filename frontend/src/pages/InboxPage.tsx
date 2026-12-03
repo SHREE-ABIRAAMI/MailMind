@@ -295,3 +295,4 @@ export const InboxPage: React.FC<InboxPageProps> = ({
     </div>
   );
 };
+

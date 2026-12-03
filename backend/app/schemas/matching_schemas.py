@@ -110,3 +110,4 @@ class RecomputeMatchesResponse(BaseModel):
     jobs_analyzed: int
     top_score: Optional[float] = None
     computed_at: datetime
+

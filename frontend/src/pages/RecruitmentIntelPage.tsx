@@ -482,3 +482,4 @@ export const RecruitmentIntelPage: React.FC<RecruitmentIntelPageProps> = ({
     </div>
   );
 };
+

@@ -128,3 +128,4 @@ export const MlInsightsPage: React.FC = () => {
     </div>
   );
 };
+

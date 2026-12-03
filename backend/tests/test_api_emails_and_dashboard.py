@@ -134,3 +134,4 @@ def test_emails_filter_detail_correction_preserves_history_and_overview(
     assert ov["total_emails"] == 2
     assert ov["unread_emails"] == 1
     assert ov["corrected_emails"] == 1
+

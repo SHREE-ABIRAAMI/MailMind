@@ -63,3 +63,4 @@ export const CategoriesPage: React.FC<CategoriesPageProps> = ({
     </div>
   );
 };
+

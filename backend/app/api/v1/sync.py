@@ -64,3 +64,4 @@ def get_sync_logs(
     account = repo.get_active_gmail_account() or repo.get_latest_gmail_account()
     logs = repo.list_sync_logs(account_id=account.id if account else None, limit=limit)
     return [SyncLogOut.model_validate(log) for log in logs]
+

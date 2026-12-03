@@ -298,3 +298,4 @@ if __name__ == "__main__":
             f"primary_macro_f1={m['primary_macro_f1']}, "
             f"multilabel_micro_f1={m['multilabel_micro_f1']}"
         )
+

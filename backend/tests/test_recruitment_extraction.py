@@ -197,3 +197,4 @@ def test_recruitment_extraction_api_and_thread_context_workflow(
     assert eval_resp.status_code == 200
     assert eval_resp.json()["intent_classification"] is not None
     assert eval_resp.json()["entity_extraction"] is not None
+

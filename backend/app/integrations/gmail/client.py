@@ -167,3 +167,4 @@ class GmailClient:
                 type(exc).__name__,
             )
             return None
+

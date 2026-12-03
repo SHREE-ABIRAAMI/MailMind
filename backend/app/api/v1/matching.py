@@ -86,3 +86,4 @@ def get_job_matching_evaluation() -> Dict[str, Any]:
     if not path.exists():
         raise HTTPException(status_code=404, detail="Job matching evaluation report not found.")
     return json.loads(path.read_text(encoding="utf-8"))
+

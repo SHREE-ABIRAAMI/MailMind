@@ -116,3 +116,4 @@ def evaluate_application_linker(output_path: Path = LINKING_EVAL_PATH) -> Dict[s
 
 if __name__ == "__main__":
     print(json.dumps(evaluate_application_linker(), indent=2))
+

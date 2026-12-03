@@ -260,3 +260,4 @@ class ApplicationRepository:
             .limit(limit)
         ).all()
         return [(row[0], row[1]) for row in rows]
+

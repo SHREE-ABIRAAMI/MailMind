@@ -135,3 +135,4 @@ class EmailApplicationAssociation(Base, TimestampMixin):
     application: Mapped[Optional["Application"]] = relationship(
         back_populates="email_associations"
     )
+

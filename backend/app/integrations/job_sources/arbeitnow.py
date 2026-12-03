@@ -90,3 +90,4 @@ class ArbeitnowAdapter(JobSourceAdapter):
             if len(results) >= query.limit:
                 break
         return results
+

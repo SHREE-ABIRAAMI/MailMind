@@ -230,3 +230,4 @@ def load_recruitment_dataset(path: Path = RECRUITMENT_DATASET_PATH) -> List[Dict
         ensure_recruitment_dataset_csv(path)
     with path.open("r", encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
+

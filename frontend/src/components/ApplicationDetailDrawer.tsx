@@ -366,3 +366,4 @@ export const ApplicationDetailDrawer: React.FC<ApplicationDetailDrawerProps> = (
     </div>
   );
 };
+

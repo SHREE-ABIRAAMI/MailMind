@@ -19,3 +19,4 @@ Before implementing job retrieval adapters, candidate public APIs and regional j
 2. **India Coverage:** Adzuna (`in`) and Jooble (`in.jooble.org`) adapters activate automatically when `ADZUNA_APP_ID`/`ADZUNA_APP_KEY` or `JOOBLE_API_KEY` are configured in `.env`. If unconfigured, they report `status="unconfigured"` cleanly in source availability tracking without breaking other sources.
 3. **Fault Isolation & Caching:** Every adapter is isolated; if one provider fails or rate-limits, remaining sources continue operating. Short-TTL response caching and exponential backoff retries protect upstream rate limits.
 4. **Freshness Rule:** A listing is never marked `expired` merely because it was absent from a recent sync batch; `expired` is only set when an upstream API reports an explicit `expiryDate` in the past or a direct verification check returns HTTP `404`/`410`.
+

@@ -461,3 +461,4 @@ export const ApplicationsPage: React.FC<ApplicationsPageProps> = ({
     </div>
   );
 };
+

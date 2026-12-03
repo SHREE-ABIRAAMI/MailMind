@@ -23,3 +23,4 @@ def get_job_adapters() -> List[JobSourceAdapter]:
 
 def get_job_adapter_map() -> Dict[str, JobSourceAdapter]:
     return {adapter.slug: adapter for adapter in get_job_adapters()}
+

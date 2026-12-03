@@ -319,3 +319,4 @@ export const RecommendedJobsPage: React.FC<RecommendedJobsPageProps> = ({
     </div>
   );
 };
+

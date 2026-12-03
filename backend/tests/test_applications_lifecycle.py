@@ -225,3 +225,4 @@ def test_confidence_based_email_linking_and_disambiguation(
     tl = client.get("/api/v1/applications/timeline/all").json()
     assert len(tl) >= 4
     assert any(item["source_email_id"] == m_exact.id for item in tl)
+

@@ -81,3 +81,4 @@ class JoobleIndiaAdapter(JobSourceAdapter):
                 )
             )
         return results
+

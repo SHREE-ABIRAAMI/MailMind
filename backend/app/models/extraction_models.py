@@ -57,3 +57,4 @@ class ExtractionRecord(Base, TimestampMixin):
     )
 
     email = relationship("Email")
+

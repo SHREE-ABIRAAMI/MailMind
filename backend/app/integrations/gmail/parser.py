@@ -237,3 +237,4 @@ def parse_gmail_message(raw_message: Dict[str, Any]) -> ParsedGmailMessage:
         attachments_meta=attachments,
         raw_headers=retained_headers,
     )
+

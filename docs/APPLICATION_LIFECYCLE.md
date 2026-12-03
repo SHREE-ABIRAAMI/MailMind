@@ -19,3 +19,4 @@ Multiple interview rounds (`current_round`, `round_number`) and multiple assessm
 4. Known recruiter contact history (`+0.12`)
 
 If multiple applications are plausible (margin `< 0.15`) or confidence is moderate (`0.50–0.77`), the email is routed to `needs_confirmation` with candidate scores so the user disambiguates instead of auto-linking the wrong application.
+

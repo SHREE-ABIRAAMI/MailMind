@@ -40,3 +40,4 @@ def get_ml_evaluation_report() -> Dict[str, Any]:
     if not path.exists():
         raise HTTPException(status_code=404, detail="ML evaluation report not generated yet.")
     return json.loads(path.read_text(encoding="utf-8"))
+

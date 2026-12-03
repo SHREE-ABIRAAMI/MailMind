@@ -131,3 +131,4 @@ def gmail_disconnect(
         metadata={"email_address": account.email_address},
     )
     return get_gmail_status(db, settings)
+

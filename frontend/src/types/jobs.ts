@@ -100,3 +100,4 @@ export interface UserJobPreference {
   auto_sync_enabled: boolean;
   updated_at: string | null;
 }
+

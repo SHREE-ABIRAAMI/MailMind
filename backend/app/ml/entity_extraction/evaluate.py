@@ -151,3 +151,4 @@ def evaluate_entity_extractor(output_path: Path = EXTRACTION_EVAL_PATH) -> Dict[
 
 if __name__ == "__main__":
     print(json.dumps(evaluate_entity_extractor(), indent=2))
+
