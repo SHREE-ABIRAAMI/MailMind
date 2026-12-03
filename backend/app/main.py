@@ -7,6 +7,7 @@ from apscheduler.schedulers.background import BackgroundScheduler
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.v1.applications import router as applications_router
 from app.api.v1.auth_gmail import router as gmail_auth_router
 from app.api.v1.dashboard import router as dashboard_router
 from app.api.v1.emails import router as emails_router
@@ -80,13 +81,14 @@ def create_app() -> FastAPI:
 
     @app.get("/health", tags=["Health"])
     def health_check() -> dict:
-        return {"status": "ok", "service": "mailmind-api", "phase": 4}
+        return {"status": "ok", "service": "mailmind-api", "phase": 5}
 
     app.include_router(gmail_auth_router, prefix=settings.API_V1_PREFIX)
     app.include_router(sync_router, prefix=settings.API_V1_PREFIX)
     app.include_router(emails_router, prefix=settings.API_V1_PREFIX)
     app.include_router(dashboard_router, prefix=settings.API_V1_PREFIX)
     app.include_router(recruitment_router, prefix=settings.API_V1_PREFIX)
+    app.include_router(applications_router, prefix=settings.API_V1_PREFIX)
     # Register matching_router before jobs_router so /jobs/recommended matches before /jobs/{job_id}
     app.include_router(matching_router, prefix=settings.API_V1_PREFIX)
     app.include_router(jobs_router, prefix=settings.API_V1_PREFIX)

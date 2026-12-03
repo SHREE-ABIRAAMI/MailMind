@@ -24,6 +24,13 @@ import type {
   ExtractionRecord,
   PaginatedExtractions,
 } from "../types/recruitment";
+import type {
+  ApplicationDetail,
+  ApplicationStatus,
+  PaginatedApplications,
+  PendingAssociation,
+  UnifiedTimelineItem,
+} from "../types/applications";
 
 const API_BASE = "/api/v1";
 
@@ -250,5 +257,105 @@ export const mailmindApi = {
         body: JSON.stringify(payload),
       }
     ),
+
+  // Phase 5: Unified Job Application Lifecycle
+  getApplications: (params: {
+    page?: number;
+    page_size?: number;
+    status?: string;
+    search?: string;
+  }) => {
+    const sp = new URLSearchParams();
+    if (params.page) sp.set("page", String(params.page));
+    if (params.page_size) sp.set("page_size", String(params.page_size));
+    if (params.status) sp.set("status", params.status);
+    if (params.search) sp.set("search", params.search);
+    return requestJson<PaginatedApplications>(`${API_BASE}/applications?${sp.toString()}`);
+  },
+
+  createApplication: (payload: {
+    job_listing_id?: string;
+    extraction_record_id?: string;
+    company_name?: string;
+    role_title?: string;
+    external_job_ref?: string;
+    location?: string;
+    job_url?: string;
+    status?: ApplicationStatus;
+    notes?: string;
+  }) =>
+    requestJson<ApplicationDetail>(`${API_BASE}/applications`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  getApplicationDetail: (applicationId: string) =>
+    requestJson<ApplicationDetail>(`${API_BASE}/applications/${encodeURIComponent(applicationId)}`),
+
+  updateApplication: (
+    applicationId: string,
+    payload: {
+      company_name?: string;
+      role_title?: string;
+      external_job_ref?: string;
+      status?: ApplicationStatus;
+      notes?: string;
+      status_note?: string;
+    }
+  ) =>
+    requestJson<ApplicationDetail>(`${API_BASE}/applications/${encodeURIComponent(applicationId)}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    }),
+
+  addApplicationEvent: (
+    applicationId: string,
+    payload: {
+      event_type: string;
+      title: string;
+      round_number?: number;
+      new_status?: ApplicationStatus;
+      notes?: string;
+    }
+  ) =>
+    requestJson<ApplicationDetail>(
+      `${API_BASE}/applications/${encodeURIComponent(applicationId)}/events`,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    ),
+
+  syncAssociations: () =>
+    requestJson<{
+      evaluated: number;
+      auto_linked: number;
+      needs_confirmation: number;
+      unlinked: number;
+    }>(`${API_BASE}/applications/associations/sync`, { method: "POST" }),
+
+  getPendingAssociations: () =>
+    requestJson<PendingAssociation[]>(`${API_BASE}/applications/associations/pending`),
+
+  resolveAssociation: (
+    associationId: string,
+    payload: {
+      action: "link_existing" | "create_application" | "reject";
+      application_id?: string;
+      company_name?: string;
+      role_title?: string;
+      initial_status?: ApplicationStatus;
+    }
+  ) =>
+    requestJson<{ status: string; application_id?: string }>(
+      `${API_BASE}/applications/associations/${encodeURIComponent(associationId)}/resolve`,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    ),
+
+  getUnifiedTimeline: (limit = 100) =>
+    requestJson<UnifiedTimelineItem[]>(`${API_BASE}/applications/timeline/all?limit=${limit}`),
 };
 

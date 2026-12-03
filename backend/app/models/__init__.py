@@ -12,6 +12,11 @@ from app.models.email_models import (
     User,
     UserClassificationCorrection,
 )
+from app.models.application_models import (
+    Application,
+    EmailApplicationAssociation,
+    RecruitmentEvent,
+)
 from app.models.extraction_models import ExtractionRecord
 from app.models.job_models import (
     JobListing,
@@ -48,5 +53,8 @@ __all__ = [
     "UserSkill",
     "JobMatchingResult",
     "ExtractionRecord",
+    "Application",
+    "RecruitmentEvent",
+    "EmailApplicationAssociation",
 ]
 

@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { ApplicationDetailDrawer } from "./components/ApplicationDetailDrawer";
 import { EmailDetailDrawer } from "./components/EmailDetailDrawer";
 import { JobDetailDrawer } from "./components/JobDetailDrawer";
 import { AppLayout } from "./layouts/AppLayout";
+import { ApplicationsPage } from "./pages/ApplicationsPage";
 import { CategoriesPage } from "./pages/CategoriesPage";
 import { InboxPage } from "./pages/InboxPage";
 import { JobDiscoveryPage } from "./pages/JobDiscoveryPage";
@@ -12,6 +14,7 @@ import { OverviewPage } from "./pages/OverviewPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { RecommendedJobsPage } from "./pages/RecommendedJobsPage";
 import { RecruitmentIntelPage } from "./pages/RecruitmentIntelPage";
+import { RecruitmentTimelinePage } from "./pages/RecruitmentTimelinePage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { mailmindApi } from "./services/api";
 import type { Category, DashboardOverview } from "./types/email";
@@ -24,6 +27,7 @@ export const App: React.FC = () => {
   const [syncing, setSyncing] = useState(false);
   const [selectedEmailId, setSelectedEmailId] = useState<string | null>(null);
   const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
+  const [selectedApplicationId, setSelectedApplicationId] = useState<string | null>(null);
   const [refreshToken, setRefreshToken] = useState(0);
 
   const loadCoreData = useCallback(async () => {
@@ -120,6 +124,25 @@ export const App: React.FC = () => {
             element={<RecruitmentIntelPage onSelectEmail={setSelectedEmailId} />}
           />
           <Route
+            path="/applications"
+            element={
+              <ApplicationsPage
+                onSelectApplication={setSelectedApplicationId}
+                onSelectEmail={setSelectedEmailId}
+                refreshToken={refreshToken}
+              />
+            }
+          />
+          <Route
+            path="/timeline"
+            element={
+              <RecruitmentTimelinePage
+                onSelectApplication={setSelectedApplicationId}
+                onSelectEmail={setSelectedEmailId}
+              />
+            }
+          />
+          <Route
             path="/settings"
             element={
               <SettingsPage
@@ -143,6 +166,12 @@ export const App: React.FC = () => {
         jobId={selectedJobId}
         onClose={() => setSelectedJobId(null)}
         onUpdated={() => setRefreshToken((n) => n + 1)}
+      />
+      <ApplicationDetailDrawer
+        applicationId={selectedApplicationId}
+        onClose={() => setSelectedApplicationId(null)}
+        onUpdated={() => setRefreshToken((n) => n + 1)}
+        onSelectEmail={(eid) => setSelectedEmailId(eid)}
       />
     </BrowserRouter>
   );

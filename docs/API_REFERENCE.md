@@ -52,3 +52,12 @@ Interactive OpenAPI docs: `http://127.0.0.1:8000/docs`
 - `POST /api/v1/recruitment/extract-all` — Batch-extract all recruitment-classified emails.
 - `GET /api/v1/ml/recruitment-evaluation` — Offline evaluation metrics for the 14-intent classifier and entity/date extractor.
 
+## Unified Application Lifecycle & Timeline (`/api/v1/applications`)
+- `GET /api/v1/applications` & `POST /api/v1/applications` — List/filter applications and create user-confirmed applications from discovered jobs, manual entry, or extracted emails (with duplicate prevention).
+- `GET /api/v1/applications/{application_id}` & `PATCH /api/v1/applications/{application_id}` — View full application detail with chronological timeline or update status/details.
+- `POST /api/v1/applications/{application_id}/events` — Add manual recruitment events (e.g., interview rounds, assessment completion, follow-ups).
+- `POST /api/v1/applications/associations/sync` & `GET /api/v1/applications/associations/pending` — Run confidence-based email-to-application linking and review pending disambiguations.
+- `POST /api/v1/applications/associations/{association_id}/resolve` — Link email to selected application, create & link new application, or dismiss.
+- `GET /api/v1/applications/timeline/all` — Chronological timeline across all tracked applications.
+- `GET /api/v1/ml/application-linking-evaluation` — Offline precision, recall, and false association rate metrics.
+

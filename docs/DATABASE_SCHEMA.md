@@ -33,3 +33,9 @@ All tables use UUID string primary keys (except integer `email_categories`), exp
 
 19. **`extraction_records`** — Recruitment intent & structured entity extraction per email (`email_id` unique FK, `intent_family`, `recruitment_intent`, `intent_confidence`, `recruitment_stage`, `extracted_fields_json`, `evidence_spans_json`, `field_confidence_json`, `thread_context_used`, `user_verified`, `corrected_fields_json`, `correction_notes`, `verified_at`).
 
+## Phase 5 Tables
+
+20. **`applications`** — Unified application records (`user_id` FK, `job_listing_id` nullable FK, `company_name`, `role_title`, `external_job_ref`, `application_reference`, `source_type`, `status` across 12 canonical stages, `current_round`, `applied_at`, `notes`).
+21. **`recruitment_events`** — Chronological lifecycle events (`application_id` FK, `event_type`, `title`, `event_at`, `round_number`, `source_email_id` nullable FK, `extraction_record_id` nullable FK, `notes`).
+22. **`email_application_associations`** — Confidence-scored links and disambiguation candidates (`email_id` unique FK, `application_id` nullable FK, `confidence_score`, `confirmation_status`, `match_reasons_json`, `candidate_application_ids_json`).
+

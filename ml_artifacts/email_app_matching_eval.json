@@ -1,0 +1,8 @@
+{
+  "component": "MailMind Email-to-Application Linker v1.0",
+  "cases": 5,
+  "matching_precision": 1.0,
+  "matching_recall": 1.0,
+  "false_association_rate": 0.0,
+  "decision_status_accuracy": 1.0
+}

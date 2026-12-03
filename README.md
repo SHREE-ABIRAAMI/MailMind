@@ -4,7 +4,7 @@
 
 MailMind connects to a real Gmail account via official Google OAuth 2.0, synchronizes emails incrementally, classifies communications across 12 categories using a multi-label ML/NLP pipeline, preserves user corrections without overwriting prediction history, and surfaces real-time inbox intelligence in a React + TypeScript dashboard.
 
-## Current Status: Phase 4 — Email Intelligence, Job Discovery, Matching & Recruitment Extraction
+## Current Status: Phase 5 — Unified Job Application Lifecycle Management
 
 - **Backend:** Python 3.13, FastAPI, SQLAlchemy 2.0, Alembic, APScheduler, `dateparser`, Uvicorn
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Recharts
@@ -13,6 +13,7 @@ MailMind connects to a real Gmail account via official Google OAuth 2.0, synchro
   - Email Classifier: Multi-label TF-IDF + structural/header signals (`OneVsRestClassifier(LogisticRegression)`)
   - Job Matching: Structured JD requirement extraction + explainable multi-factor scoring (`skills`, TF-IDF + `RapidFuzz` role similarity, experience, location, qualifications)
   - Recruitment Understanding: 14-intent hierarchical classifier (`CalibratedLinearSVC`) + thread-aware entity/date/timezone extraction with evidence traceability
+  - Application Linking: Confidence-based email-to-application matching with multi-candidate disambiguation
 - **External Integrations:** Official Gmail API (`gmail.readonly` scope) + Google OAuth 2.0, Remotive, Arbeitnow, Jobicy, plus optional keyed India providers (Adzuna India, Jooble India)
 
 ## Quick Start
@@ -75,5 +76,6 @@ npm run build
 - [External Job Sources Research](docs/JOB_SOURCES_RESEARCH.md)
 - [Job Matching Methodology](docs/JOB_MATCHING_METHODOLOGY.md)
 - [Recruitment Extraction Architecture](docs/RECRUITMENT_EXTRACTION.md)
+- [Application Lifecycle & Linking](docs/APPLICATION_LIFECYCLE.md)
 - [REST API Reference](docs/API_REFERENCE.md)
 

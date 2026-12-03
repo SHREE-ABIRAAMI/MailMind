@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
+import { ApplicationsPage } from "../pages/ApplicationsPage";
 import { CategoriesPage } from "../pages/CategoriesPage";
 import { JobDiscoveryPage } from "../pages/JobDiscoveryPage";
 import { OverviewPage } from "../pages/OverviewPage";
@@ -217,5 +218,59 @@ describe("MailMind Dashboard UI", () => {
     expect(await screen.findByText("Technical Interview")).toBeInTheDocument();
     expect(screen.getByText("Razorpay")).toBeInTheDocument();
     expect(screen.getByText("Backend Engineer")).toBeInTheDocument();
+  });
+
+  it("renders Applications tracker page", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockImplementation((url: string) => {
+        if (url.includes("/associations/pending")) {
+          return Promise.resolve({ ok: true, json: async () => [] });
+        }
+        return Promise.resolve({
+          ok: true,
+          json: async () => ({
+            items: [
+              {
+                id: "app-1",
+                job_listing_id: null,
+                company_name: "Stripe",
+                role_title: "Backend Engineer",
+                external_job_ref: "STR-12",
+                application_reference: null,
+                location: "Remote",
+                job_url: null,
+                source_type: "manual",
+                status: "Interview Scheduled",
+                current_round: 2,
+                applied_at: new Date().toISOString(),
+                notes: "",
+                event_count: 3,
+                linked_email_count: 2,
+                created_at: new Date().toISOString(),
+                updated_at: new Date().toISOString(),
+              },
+            ],
+            total: 1,
+            page: 1,
+            page_size: 20,
+            total_pages: 1,
+          }),
+        });
+      })
+    );
+
+    render(
+      <MemoryRouter>
+        <ApplicationsPage
+          onSelectApplication={vi.fn()}
+          onSelectEmail={vi.fn()}
+          refreshToken={0}
+        />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText("Backend Engineer")).toBeInTheDocument();
+    expect(screen.getByText("Round 2")).toBeInTheDocument();
   });
 });

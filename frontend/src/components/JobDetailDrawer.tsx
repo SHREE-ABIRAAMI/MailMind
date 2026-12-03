@@ -26,6 +26,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
   const [analysis, setAnalysis] = useState<JobAnalysis | null>(null);
   const [loading, setLoading] = useState(false);
   const [verifying, setVerifying] = useState(false);
+  const [trackingMsg, setTrackingMsg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -37,6 +38,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
     let cancelled = false;
     setLoading(true);
     setError(null);
+    setTrackingMsg(null);
     Promise.all([mailmindApi.getJobDetail(jobId), mailmindApi.getJobAnalysis(jobId)])
       .then(([res, ana]) => {
         if (!cancelled) {
@@ -50,12 +52,35 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
+
     return () => {
       cancelled = true;
     };
   }, [jobId]);
 
   if (!jobId) return null;
+
+  const handleTrackJob = async (status: "Saved" | "Applied") => {
+    if (!detail) return;
+    if (
+      status === "Applied" &&
+      !window.confirm(`Confirm you have applied to ${detail.title} at ${detail.company_name}?`)
+    ) {
+      return;
+    }
+    setError(null);
+    setTrackingMsg(null);
+    try {
+      await mailmindApi.createApplication({
+        job_listing_id: detail.id,
+        status,
+      });
+      setTrackingMsg(`Job added to Applications with status "${status}".`);
+      onUpdated();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not track job.");
+    }
+  };
 
   const handleVerifyFreshness = async () => {
     if (!detail) return;
@@ -149,7 +174,21 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleTrackJob("Saved")}
+                    className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                  >
+                    Save Job
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleTrackJob("Applied")}
+                    className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+                  >
+                    Confirm Applied
+                  </button>
                   <button
                     type="button"
                     onClick={handleVerifyFreshness}
@@ -170,6 +209,12 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
                   </a>
                 </div>
               </div>
+
+              {trackingMsg && (
+                <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+                  {trackingMsg}
+                </div>
+              )}
 
               {/* Freshness & Provenance */}
               <div className="rounded-xl border border-slate-200 p-4 space-y-3 text-xs">
