@@ -15,6 +15,11 @@ import type {
   PaginatedJobs,
   UserJobPreference,
 } from "../types/jobs";
+import type {
+  JobAnalysis,
+  PaginatedRecommendations,
+  UserProfile,
+} from "../types/matching";
 
 const API_BASE = "/api/v1";
 
@@ -166,5 +171,41 @@ export const mailmindApi = {
       method: "PUT",
       body: JSON.stringify(payload),
     }),
+
+  // Phase 3: User Profile & Intelligent Job Matching
+  getProfile: () => requestJson<UserProfile>(`${API_BASE}/profile`),
+
+  updateProfile: (
+    payload: Omit<UserProfile, "user_id" | "email" | "updated_at">
+  ) =>
+    requestJson<UserProfile>(`${API_BASE}/profile`, {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    }),
+
+  recomputeMatches: () =>
+    requestJson<{ jobs_analyzed: number; top_score: number | null; computed_at: string }>(
+      `${API_BASE}/jobs/match/recompute`,
+      { method: "POST" }
+    ),
+
+  getRecommendedJobs: (params: {
+    page?: number;
+    page_size?: number;
+    min_score?: number;
+    work_mode?: string;
+    search?: string;
+  }) => {
+    const sp = new URLSearchParams();
+    if (params.page) sp.set("page", String(params.page));
+    if (params.page_size) sp.set("page_size", String(params.page_size));
+    if (params.min_score !== undefined) sp.set("min_score", String(params.min_score));
+    if (params.work_mode) sp.set("work_mode", params.work_mode);
+    if (params.search) sp.set("search", params.search);
+    return requestJson<PaginatedRecommendations>(`${API_BASE}/jobs/recommended?${sp.toString()}`);
+  },
+
+  getJobAnalysis: (jobId: string) =>
+    requestJson<JobAnalysis>(`${API_BASE}/jobs/${encodeURIComponent(jobId)}/analysis`),
 };
 

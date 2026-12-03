@@ -10,7 +10,9 @@ import {
   RefreshCw,
   Settings,
   SlidersHorizontal,
+  Sparkles,
   Tags,
+  UserCheck,
   X,
 } from "lucide-react";
 import type { GmailAccountStatus } from "../types/email";
@@ -27,6 +29,8 @@ const navItems = [
   { to: "/inbox", label: "Email Inbox", icon: Inbox },
   { to: "/categories", label: "Email Categories", icon: Tags },
   { to: "/jobs", label: "Job Discovery", icon: Briefcase },
+  { to: "/recommended", label: "Recommended Jobs", icon: Sparkles },
+  { to: "/profile", label: "Candidate Profile", icon: UserCheck },
   { to: "/preferences", label: "Job Preferences", icon: SlidersHorizontal },
   { to: "/ml-insights", label: "ML Evaluation", icon: BarChart3 },
   { to: "/settings", label: "Settings", icon: Settings },
@@ -48,7 +52,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
         </div>
         <div>
           <span className="block text-base font-bold tracking-tight text-white">MailMind</span>
-          <span className="block text-[11px] text-slate-400">Phase 2 • Email &amp; Job Discovery</span>
+          <span className="block text-[11px] text-slate-400">Phase 3 • Discovery &amp; Matching</span>
         </div>
       </div>
 

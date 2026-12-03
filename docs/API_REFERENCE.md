@@ -37,3 +37,10 @@ Interactive OpenAPI docs: `http://127.0.0.1:8000/docs`
 - `GET /api/v1/jobs/sync/logs` — Lists recent job discovery sync telemetry.
 - `GET /api/v1/jobs/preferences` & `PUT /api/v1/jobs/preferences` — Read and update configurable user job preferences.
 
+## Candidate Profile & Intelligent Job Matching (`/api/v1`)
+- `GET /api/v1/profile` & `PUT /api/v1/profile` — Retrieve and update candidate profile, skills, education, experience, and target roles (automatically recomputes job rankings on update).
+- `POST /api/v1/jobs/match/recompute` — Re-score all active discovered jobs against the candidate profile.
+- `GET /api/v1/jobs/recommended` — Paginated ranked job recommendations with sub-score breakdown, matched/missing skills, explanation text, and relevance disclaimer (`min_score`, `work_mode`, `search`).
+- `GET /api/v1/jobs/{job_id}/analysis` — Structured JD requirement breakdown (mandatory vs. preferred skills, experience, education, responsibilities).
+- `GET /api/v1/ml/job-matching-evaluation` — Offline benchmark metrics for JD skill extraction and ranking NDCG.
+

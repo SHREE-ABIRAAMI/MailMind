@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { mailmindApi } from "../services/api";
 import type { JobListingDetail } from "../types/jobs";
+import type { JobAnalysis } from "../types/matching";
 
 interface JobDetailDrawerProps {
   jobId: string | null;
@@ -22,6 +23,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
   onUpdated,
 }) => {
   const [detail, setDetail] = useState<JobListingDetail | null>(null);
+  const [analysis, setAnalysis] = useState<JobAnalysis | null>(null);
   const [loading, setLoading] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -29,15 +31,18 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
   useEffect(() => {
     if (!jobId) {
       setDetail(null);
+      setAnalysis(null);
       return;
     }
     let cancelled = false;
     setLoading(true);
     setError(null);
-    mailmindApi
-      .getJobDetail(jobId)
-      .then((res) => {
-        if (!cancelled) setDetail(res);
+    Promise.all([mailmindApi.getJobDetail(jobId), mailmindApi.getJobAnalysis(jobId)])
+      .then(([res, ana]) => {
+        if (!cancelled) {
+          setDetail(res);
+          setAnalysis(ana);
+        }
       })
       .catch((err) => {
         if (!cancelled) setError(err instanceof Error ? err.message : "Failed to load job details.");
@@ -202,6 +207,60 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
                 </div>
               </div>
 
+              {/* Structured JD Analysis */}
+              {analysis && (
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2.5 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-semibold uppercase tracking-wide text-slate-700">
+                      Structured JD Requirements
+                    </h3>
+                    <span className="text-slate-500">
+                      {analysis.min_experience_years !== null
+                        ? `Min Exp: ${analysis.min_experience_years}+ yrs`
+                        : "Experience: Unspecified"}{" "}
+                      • Education:{" "}
+                      {analysis.required_education ? analysis.required_education : "Unspecified"}
+                    </span>
+                  </div>
+                  {analysis.required_skills.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-medium text-slate-700">Required:</span>
+                      {analysis.required_skills.map((sk) => (
+                        <span
+                          key={`req-${sk}`}
+                          className="rounded bg-white border border-slate-200 px-2 py-0.5 text-slate-800"
+                        >
+                          {sk}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {analysis.preferred_skills.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-medium text-slate-700">Preferred:</span>
+                      {analysis.preferred_skills.map((sk) => (
+                        <span
+                          key={`pref-${sk}`}
+                          className="rounded bg-amber-50 border border-amber-200 px-2 py-0.5 text-amber-800"
+                        >
+                          {sk}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {analysis.responsibilities.length > 0 && (
+                    <div>
+                      <span className="font-medium text-slate-700">Key Responsibilities:</span>
+                      <ul className="mt-1 list-disc pl-4 text-slate-600 space-y-0.5">
+                        {analysis.responsibilities.slice(0, 4).map((resp, idx) => (
+                          <li key={idx}>{resp}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* Skills */}
               {detail.skills.length > 0 && (
                 <div>
@@ -246,3 +305,4 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
     </div>
   );
 };
+

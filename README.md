@@ -4,12 +4,14 @@
 
 MailMind connects to a real Gmail account via official Google OAuth 2.0, synchronizes emails incrementally, classifies communications across 12 categories using a multi-label ML/NLP pipeline, preserves user corrections without overwriting prediction history, and surfaces real-time inbox intelligence in a React + TypeScript dashboard.
 
-## Current Status: Phase 2 — All-Category Email Intelligence + Dynamic Job Discovery
+## Current Status: Phase 3 — Email Intelligence, Job Discovery & Explainable Matching
 
 - **Backend:** Python 3.13, FastAPI, SQLAlchemy 2.0, Alembic, APScheduler, Uvicorn
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Recharts
 - **Database:** PostgreSQL-compatible schema (SQLite default for local development)
-- **ML/NLP:** Multi-label TF-IDF (subject/body word + char n-grams) + structural/header signals (`OneVsRestClassifier(LogisticRegression)`), evaluated with leakage-free `StratifiedGroupKFold`
+- **ML/NLP:**
+  - Email Classifier: Multi-label TF-IDF + structural/header signals (`OneVsRestClassifier(LogisticRegression)`)
+  - Job Matching: Structured JD requirement extraction + explainable multi-factor scoring (`skills`, TF-IDF + `RapidFuzz` role similarity, experience, location, qualifications)
 - **External Integrations:** Official Gmail API (`gmail.readonly` scope) + Google OAuth 2.0, Remotive, Arbeitnow, Jobicy, plus optional keyed India providers (Adzuna India, Jooble India)
 
 ## Quick Start
@@ -70,5 +72,6 @@ npm run build
 - [Database Schema](docs/DATABASE_SCHEMA.md)
 - [Google OAuth 2.0 Setup Guide](docs/OAUTH_SETUP.md)
 - [External Job Sources Research](docs/JOB_SOURCES_RESEARCH.md)
+- [Job Matching Methodology](docs/JOB_MATCHING_METHODOLOGY.md)
 - [REST API Reference](docs/API_REFERENCE.md)
 

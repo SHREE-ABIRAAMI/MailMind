@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { CategoriesPage } from "../pages/CategoriesPage";
 import { JobDiscoveryPage } from "../pages/JobDiscoveryPage";
 import { OverviewPage } from "../pages/OverviewPage";
+import { RecommendedJobsPage } from "../pages/RecommendedJobsPage";
 import type { Category, DashboardOverview } from "../types/email";
 
 const sampleCategories: Category[] = [
@@ -103,5 +104,60 @@ describe("MailMind Dashboard UI", () => {
     );
     expect(screen.getByText("Dynamic Job Discovery")).toBeInTheDocument();
     expect(screen.getByText("Fetch Live Jobs")).toBeInTheDocument();
+  });
+
+  it("renders Recommended Jobs page with relevance disclaimer", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          items: [
+            {
+              job_id: "job-1",
+              title: "Python Backend Engineer",
+              company_name: "FinStack",
+              location: "Remote",
+              work_mode: "remote",
+              employment_type: "full_time",
+              experience_level: "entry",
+              salary_text: null,
+              original_url: "https://example.com/job-1",
+              primary_source_name: "Remotive",
+              published_at: null,
+              availability_status: "active",
+              overall_score: 86.5,
+              skill_score: 90,
+              role_similarity_score: 85,
+              experience_score: 100,
+              location_score: 100,
+              qualification_score: 90,
+              matched_skills: ["Python", "FastAPI"],
+              missing_required_skills: ["Docker"],
+              missing_preferred_skills: [],
+              factor_breakdown: {},
+              explanation_text: "Matched 2 skill(s): Python, FastAPI.",
+              computed_at: new Date().toISOString(),
+            },
+          ],
+          total: 1,
+          page: 1,
+          page_size: 15,
+          total_pages: 1,
+          scoring_disclaimer:
+            "Relevance scores reflect profile-to-listing alignment, not hiring probability.",
+        }),
+      })
+    );
+
+    render(
+      <MemoryRouter>
+        <RecommendedJobsPage onSelectJob={vi.fn()} />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText("Python Backend Engineer")).toBeInTheDocument();
+    expect(screen.getByText("86.5% Relevance")).toBeInTheDocument();
+    expect(screen.getByText(/not hiring probability/i)).toBeInTheDocument();
   });
 });

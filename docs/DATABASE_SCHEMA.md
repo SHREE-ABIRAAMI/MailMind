@@ -23,3 +23,9 @@ All tables use UUID string primary keys (except integer `email_categories`), exp
 14. **`user_job_preferences`** — Configurable user target roles, skills, locations, experience level, work modes, employment types, salary expectations, and auto-sync toggle (`user_id` FK unique).
 15. **`job_sync_logs`** — Telemetry for on-demand and scheduled job discovery runs (`source_id` nullable FK, `trigger_type`, `query_params_json`, `status`, `listings_fetched`, `listings_new`, `listings_deduplicated`, `error_summary`).
 
+## Phase 3 Tables
+
+16. **`user_profiles`** — Candidate headline, summary, technical competencies, experience years/level, work history, education, certifications, and qualifications (`user_id` FK unique).
+17. **`user_skills`** — Individual candidate skills with proficiency and years used (`user_id` FK, `skill_name`, `proficiency`, `years_used`), unique on `(user_id, skill_name)`.
+18. **`job_matching_results`** — Persisted explainable relevance scores (`overall_score`, `skill_score`, `role_similarity_score`, `experience_score`, `location_score`, `qualification_score`, `matched_skills_json`, `missing_required_skills_json`, `missing_preferred_skills_json`, `factor_breakdown_json`, `explanation_text`), unique on `(user_id, job_listing_id)`.
+

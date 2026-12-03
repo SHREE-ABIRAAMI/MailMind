@@ -20,6 +20,11 @@ from app.models.job_models import (
     JobSyncLog,
     UserJobPreference,
 )
+from app.models.matching_models import (
+    JobMatchingResult,
+    UserProfile,
+    UserSkill,
+)
 
 __all__ = [
     "Base",
@@ -38,5 +43,8 @@ __all__ = [
     "JobSkill",
     "UserJobPreference",
     "JobSyncLog",
+    "UserProfile",
+    "UserSkill",
+    "JobMatchingResult",
 ]
 

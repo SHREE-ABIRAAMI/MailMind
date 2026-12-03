@@ -1,0 +1,37 @@
+{
+  "component": "MailMind Job Matching & JD Analyzer v1.0",
+  "skill_extraction_metrics": {
+    "cases": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "mandatory_preferred_split_accuracy": 1.0
+  },
+  "ranking_relevance_metrics": {
+    "benchmark_jobs": 4,
+    "ndcg_at_4": 1.0,
+    "top_ranked_job_id": "j1",
+    "predicted_order_scores": [
+      {
+        "job_id": "j1",
+        "score": 90.3,
+        "ground_truth_rel": 3
+      },
+      {
+        "job_id": "j2",
+        "score": 56.1,
+        "ground_truth_rel": 2
+      },
+      {
+        "job_id": "j3",
+        "score": 29.2,
+        "ground_truth_rel": 1
+      },
+      {
+        "job_id": "j4",
+        "score": 25.5,
+        "ground_truth_rel": 0
+      }
+    ]
+  }
+}
