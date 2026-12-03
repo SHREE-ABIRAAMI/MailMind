@@ -1,9 +1,12 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { EmailDetailDrawer } from "./components/EmailDetailDrawer";
+import { JobDetailDrawer } from "./components/JobDetailDrawer";
 import { AppLayout } from "./layouts/AppLayout";
 import { CategoriesPage } from "./pages/CategoriesPage";
 import { InboxPage } from "./pages/InboxPage";
+import { JobDiscoveryPage } from "./pages/JobDiscoveryPage";
+import { JobPreferencesPage } from "./pages/JobPreferencesPage";
 import { MlInsightsPage } from "./pages/MlInsightsPage";
 import { OverviewPage } from "./pages/OverviewPage";
 import { SettingsPage } from "./pages/SettingsPage";
@@ -17,6 +20,7 @@ export const App: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [syncing, setSyncing] = useState(false);
   const [selectedEmailId, setSelectedEmailId] = useState<string | null>(null);
+  const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
   const [refreshToken, setRefreshToken] = useState(0);
 
   const loadCoreData = useCallback(async () => {
@@ -92,6 +96,16 @@ export const App: React.FC = () => {
               />
             }
           />
+          <Route
+            path="/jobs"
+            element={
+              <JobDiscoveryPage
+                onSelectJob={setSelectedJobId}
+                refreshToken={refreshToken}
+              />
+            }
+          />
+          <Route path="/preferences" element={<JobPreferencesPage />} />
           <Route path="/ml-insights" element={<MlInsightsPage />} />
           <Route
             path="/settings"
@@ -113,8 +127,14 @@ export const App: React.FC = () => {
         onClose={() => setSelectedEmailId(null)}
         onUpdated={() => setRefreshToken((n) => n + 1)}
       />
+      <JobDetailDrawer
+        jobId={selectedJobId}
+        onClose={() => setSelectedJobId(null)}
+        onUpdated={() => setRefreshToken((n) => n + 1)}
+      />
     </BrowserRouter>
   );
 };
 
 export default App;
+

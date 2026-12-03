@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { CategoriesPage } from "../pages/CategoriesPage";
+import { JobDiscoveryPage } from "../pages/JobDiscoveryPage";
 import { OverviewPage } from "../pages/OverviewPage";
 import type { Category, DashboardOverview } from "../types/email";
 
@@ -79,5 +80,28 @@ describe("MailMind Dashboard UI", () => {
     expect(screen.getByText("Recruitment")).toBeInTheDocument();
     expect(screen.getByText("5 (62.5%)")).toBeInTheDocument();
     expect(screen.getByText("Security")).toBeInTheDocument();
+  });
+
+  it("renders Job Discovery page controls", () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          items: [],
+          total: 0,
+          page: 1,
+          page_size: 20,
+          total_pages: 1,
+        }),
+      })
+    );
+    render(
+      <MemoryRouter>
+        <JobDiscoveryPage onSelectJob={vi.fn()} refreshToken={0} />
+      </MemoryRouter>
+    );
+    expect(screen.getByText("Dynamic Job Discovery")).toBeInTheDocument();
+    expect(screen.getByText("Fetch Live Jobs")).toBeInTheDocument();
   });
 });

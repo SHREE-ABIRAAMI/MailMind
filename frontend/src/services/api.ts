@@ -7,6 +7,14 @@ import type {
   PaginatedEmails,
   SyncLog,
 } from "../types/email";
+import type {
+  JobDiscoveryRun,
+  JobListingDetail,
+  JobSource,
+  JobSyncLog,
+  PaginatedJobs,
+  UserJobPreference,
+} from "../types/jobs";
 
 const API_BASE = "/api/v1";
 
@@ -92,4 +100,71 @@ export const mailmindApi = {
   getSyncLogs: (limit = 15) => requestJson<SyncLog[]>(`${API_BASE}/sync/logs?limit=${limit}`),
 
   getMlEvaluation: () => requestJson<MlEvaluationReport>(`${API_BASE}/ml/evaluation`),
+
+  // Phase 2: Job Discovery & Preferences
+  getJobs: (params: {
+    page?: number;
+    page_size?: number;
+    search?: string;
+    location?: string;
+    work_mode?: string;
+    employment_type?: string;
+    source?: string;
+    availability_status?: string;
+    skill?: string;
+  }) => {
+    const sp = new URLSearchParams();
+    if (params.page) sp.set("page", String(params.page));
+    if (params.page_size) sp.set("page_size", String(params.page_size));
+    if (params.search) sp.set("search", params.search);
+    if (params.location) sp.set("location", params.location);
+    if (params.work_mode) sp.set("work_mode", params.work_mode);
+    if (params.employment_type) sp.set("employment_type", params.employment_type);
+    if (params.source) sp.set("source", params.source);
+    if (params.availability_status) sp.set("availability_status", params.availability_status);
+    if (params.skill) sp.set("skill", params.skill);
+    return requestJson<PaginatedJobs>(`${API_BASE}/jobs?${sp.toString()}`);
+  },
+
+  discoverJobs: (payload: {
+    keywords?: string;
+    location?: string;
+    employment_type?: string;
+    work_mode?: string;
+    sources?: string[];
+    limit_per_source?: number;
+    bypass_cache?: boolean;
+  }) =>
+    requestJson<JobDiscoveryRun>(`${API_BASE}/jobs/discover`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  getJobDetail: (jobId: string) =>
+    requestJson<JobListingDetail>(`${API_BASE}/jobs/${encodeURIComponent(jobId)}`),
+
+  verifyJobFreshness: (jobId: string) =>
+    requestJson<JobListingDetail>(`${API_BASE}/jobs/${encodeURIComponent(jobId)}/verify`, {
+      method: "POST",
+    }),
+
+  getJobSources: () => requestJson<JobSource[]>(`${API_BASE}/jobs/sources`),
+
+  toggleJobSource: (slug: string, is_enabled: boolean) =>
+    requestJson<JobSource>(`${API_BASE}/jobs/sources/${encodeURIComponent(slug)}`, {
+      method: "PATCH",
+      body: JSON.stringify({ is_enabled }),
+    }),
+
+  getJobSyncLogs: (limit = 15) =>
+    requestJson<JobSyncLog[]>(`${API_BASE}/jobs/sync/logs?limit=${limit}`),
+
+  getJobPreferences: () => requestJson<UserJobPreference>(`${API_BASE}/jobs/preferences`),
+
+  updateJobPreferences: (payload: Omit<UserJobPreference, "updated_at">) =>
+    requestJson<UserJobPreference>(`${API_BASE}/jobs/preferences`, {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    }),
 };
+

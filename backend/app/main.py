@@ -3,18 +3,21 @@
 from contextlib import asynccontextmanager
 import logging
 
+from apscheduler.schedulers.background import BackgroundScheduler
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1.auth_gmail import router as gmail_auth_router
 from app.api.v1.dashboard import router as dashboard_router
 from app.api.v1.emails import router as emails_router
+from app.api.v1.jobs import router as jobs_router
 from app.api.v1.sync import router as sync_router
 from app.core.config import get_settings
 from app.core.logging import configure_logging
-from app.database.seed import seed_categories
+from app.database.seed import seed_categories, seed_job_sources
 from app.database.session import SessionLocal
 from app.ml.email_classifier.predictor import get_email_predictor
+from app.services.job_service import scheduled_job_sync_task
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +29,7 @@ async def lifespan(_app: FastAPI):
     db = SessionLocal()
     try:
         seed_categories(db)
+        seed_job_sources(db, settings)
     finally:
         db.close()
 
@@ -34,8 +38,25 @@ async def lifespan(_app: FastAPI):
     except Exception as exc:
         logger.warning("Email classifier warm-up skipped: %s", type(exc).__name__)
 
+    scheduler: BackgroundScheduler | None = None
+    if settings.APP_ENV.lower() != "test":
+        scheduler = BackgroundScheduler(timezone="UTC")
+        scheduler.add_job(
+            scheduled_job_sync_task,
+            "interval",
+            minutes=max(30, settings.JOB_SYNC_INTERVAL_MINUTES),
+            args=[settings],
+            id="scheduled_job_discovery_sync",
+            replace_existing=True,
+        )
+        scheduler.start()
+
     logger.info("MailMind API initialized (env=%s)", settings.APP_ENV)
-    yield
+    try:
+        yield
+    finally:
+        if scheduler is not None and scheduler.running:
+            scheduler.shutdown(wait=False)
 
 
 def create_app() -> FastAPI:
@@ -57,13 +78,15 @@ def create_app() -> FastAPI:
 
     @app.get("/health", tags=["Health"])
     def health_check() -> dict:
-        return {"status": "ok", "service": "mailmind-api", "phase": 1}
+        return {"status": "ok", "service": "mailmind-api", "phase": 2}
 
     app.include_router(gmail_auth_router, prefix=settings.API_V1_PREFIX)
     app.include_router(sync_router, prefix=settings.API_V1_PREFIX)
     app.include_router(emails_router, prefix=settings.API_V1_PREFIX)
     app.include_router(dashboard_router, prefix=settings.API_V1_PREFIX)
+    app.include_router(jobs_router, prefix=settings.API_V1_PREFIX)
     return app
 
 
 app = create_app()
+

@@ -13,3 +13,13 @@ All tables use UUID string primary keys (except integer `email_categories`), exp
 7. **`user_classification_corrections`** — User feedback records (`email_id` FK, `classification_result_id` FK, `user_id` FK, `corrected_category_id` FK, `corrected_labels_json`, `reason`).
 8. **`synchronization_logs`** — Sync run telemetry (`account_id` FK, `sync_type`, `status`, `messages_fetched`, `messages_new`, `messages_classified`, `error_summary`, `started_at`, `completed_at`).
 9. **`audit_records`** — Security and account action audit trail (`user_id` FK, `entity_type`, `entity_id`, `action`, `metadata_json`, `created_at`).
+
+## Phase 2 Tables
+
+10. **`job_sources`** — External job API providers (`slug`, `name`, `base_url`, `requires_api_key`, `is_enabled`, `availability_status`, `last_synced_at`, `last_error`, `consecutive_failures`, `attribution_text`).
+11. **`job_listings`** — Canonical deduplicated job opportunities (`primary_source_id` FK, `title`, `company_name`, `location`, `work_mode`, `employment_type`, `experience_level`, `salary_*`, `description_text`, `description_html_sanitized`, `original_url`, `canonical_url`, `fingerprint`, `published_at`, `first_discovered_at`, `last_verified_at`, `expires_at`, `availability_status`).
+12. **`job_listing_sources`** — Source-specific provenance links preserving external job IDs and original URLs across providers (`job_listing_id` FK, `source_id` FK, `external_job_id`, `original_url`, `canonical_url`, `last_seen_at`), unique on `(source_id, external_job_id)`.
+13. **`job_skills`** — Extracted skills/tags linked to `job_listings` (`job_listing_id` FK, `skill_name`, `is_required`).
+14. **`user_job_preferences`** — Configurable user target roles, skills, locations, experience level, work modes, employment types, salary expectations, and auto-sync toggle (`user_id` FK unique).
+15. **`job_sync_logs`** — Telemetry for on-demand and scheduled job discovery runs (`source_id` nullable FK, `trigger_type`, `query_params_json`, `status`, `listings_fetched`, `listings_new`, `listings_deduplicated`, `error_summary`).
+

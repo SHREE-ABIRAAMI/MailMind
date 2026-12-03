@@ -43,6 +43,13 @@ class Settings(BaseSettings):
     )
     CLASSIFICATION_UNCERTAIN_THRESHOLD: float = 0.55
 
+    # Phase 2 External Job Discovery
+    ADZUNA_APP_ID: str = ""
+    ADZUNA_APP_KEY: str = ""
+    JOOBLE_API_KEY: str = ""
+    JOB_SYNC_INTERVAL_MINUTES: int = 360
+    JOB_API_CACHE_TTL_SECONDS: int = 900
+
     @property
     def gmail_oauth_configured(self) -> bool:
         """Return True when required Google OAuth client credentials are configured."""
@@ -53,3 +60,4 @@ class Settings(BaseSettings):
 def get_settings() -> Settings:
     """Return cached application settings instance."""
     return Settings()
+

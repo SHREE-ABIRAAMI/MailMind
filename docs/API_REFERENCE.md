@@ -26,3 +26,14 @@ Interactive OpenAPI docs: `http://127.0.0.1:8000/docs`
 - `GET /api/v1/categories` — Lists all 12 canonical email categories.
 - `GET /api/v1/dashboard/overview` — Returns database-backed KPIs, category distribution, recent emails, and latest sync summary.
 - `GET /api/v1/ml/evaluation` — Returns baseline model comparison metrics, per-category precision/recall/F1, confusion matrix, and limitations.
+
+## Dynamic Job Discovery & Preferences (`/api/v1/jobs`)
+- `GET /api/v1/jobs` — Paginated discovered jobs supporting `search`, `location`, `work_mode`, `employment_type`, `source`, `availability_status`, `skill`, `page`, `page_size`.
+- `POST /api/v1/jobs/discover` — Dynamically retrieves jobs from enabled external job sources, normalizes, deduplicates, and persists them.
+- `GET /api/v1/jobs/{job_id}` — Full job details, freshness timestamps, and all source attribution links.
+- `POST /api/v1/jobs/{job_id}/verify` — Verifies listing URL availability (`active`, `expired` on 404/410, or `unverified`).
+- `GET /api/v1/jobs/sources` — Lists external job providers and availability status.
+- `PATCH /api/v1/jobs/sources/{slug}` — Enables or disables a specific external job source.
+- `GET /api/v1/jobs/sync/logs` — Lists recent job discovery sync telemetry.
+- `GET /api/v1/jobs/preferences` & `PUT /api/v1/jobs/preferences` — Read and update configurable user job preferences.
+

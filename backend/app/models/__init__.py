@@ -12,6 +12,14 @@ from app.models.email_models import (
     User,
     UserClassificationCorrection,
 )
+from app.models.job_models import (
+    JobListing,
+    JobListingSource,
+    JobSkill,
+    JobSource,
+    JobSyncLog,
+    UserJobPreference,
+)
 
 __all__ = [
     "Base",
@@ -24,4 +32,11 @@ __all__ = [
     "UserClassificationCorrection",
     "SynchronizationLog",
     "AuditRecord",
+    "JobSource",
+    "JobListing",
+    "JobListingSource",
+    "JobSkill",
+    "UserJobPreference",
+    "JobSyncLog",
 ]
+
