@@ -7,6 +7,7 @@ import { JobDiscoveryPage } from "../pages/JobDiscoveryPage";
 import { OverviewPage } from "../pages/OverviewPage";
 import { RecommendedJobsPage } from "../pages/RecommendedJobsPage";
 import { RecruitmentIntelPage } from "../pages/RecruitmentIntelPage";
+import { ScheduleRemindersPage } from "../pages/ScheduleRemindersPage";
 import type { Category, DashboardOverview } from "../types/email";
 
 const sampleCategories: Category[] = [
@@ -272,5 +273,97 @@ describe("MailMind Dashboard UI", () => {
 
     expect(await screen.findByText("Backend Engineer")).toBeInTheDocument();
     expect(screen.getByText("Round 2")).toBeInTheDocument();
+  });
+
+  it("renders Schedule & Reminders page with timezone and interview controls", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockImplementation((url: string) => {
+        if (url.includes("/schedule/overview")) {
+          return Promise.resolve({
+            ok: true,
+            json: async () => ({
+              user_timezone: "Asia/Kolkata",
+              current_local_time: "2026-12-03T19:30:00+05:30",
+              upcoming_interviews: [],
+              upcoming_assessments: [],
+              overdue_count: 1,
+              pending_reminders_count: 2,
+              unread_notifications_count: 1,
+            }),
+          });
+        }
+        if (url.includes("/schedule/timezone")) {
+          return Promise.resolve({
+            ok: true,
+            json: async () => ({
+              timezone: "Asia/Kolkata",
+              current_local_time: "2026-12-03T19:30:00+05:30",
+              supported_timezones: ["UTC", "Asia/Kolkata", "America/New_York"],
+            }),
+          });
+        }
+        if (url.includes("/schedule/interviews")) {
+          return Promise.resolve({
+            ok: true,
+            json: async () => [
+              {
+                id: "iv-1",
+                application_id: "app-1",
+                company_name: "Atlassian",
+                role_title: "Backend Engineer",
+                source_email_id: null,
+                extraction_record_id: null,
+                round_number: 2,
+                interview_type: "system_design",
+                title: "System Design Interview",
+                scheduled_at: "2026-12-08T10:00:00Z",
+                end_at: "2026-12-08T11:00:00Z",
+                scheduled_at_local: "2026-12-08T15:30:00+05:30",
+                end_at_local: "2026-12-08T16:30:00+05:30",
+                user_timezone: "Asia/Kolkata",
+                duration_minutes: 60,
+                source_timezone: "UTC",
+                meeting_link: "https://meet.google.com/atl-round2",
+                location_or_mode: "video",
+                interviewer_name: null,
+                interviewer_email: null,
+                status: "scheduled",
+                reschedule_count: 0,
+                previous_scheduled_at: null,
+                cancellation_reason: null,
+                notes: "",
+                metadata: {},
+                created_at: new Date().toISOString(),
+                updated_at: new Date().toISOString(),
+              },
+            ],
+          });
+        }
+        if (url.includes("/schedule/notifications")) {
+          return Promise.resolve({
+            ok: true,
+            json: async () => ({ unread_count: 1, total: 1, items: [] }),
+          });
+        }
+        if (url.includes("/applications")) {
+          return Promise.resolve({
+            ok: true,
+            json: async () => ({ items: [], total: 0, page: 1, page_size: 100, total_pages: 1 }),
+          });
+        }
+        return Promise.resolve({ ok: true, json: async () => [] });
+      })
+    );
+
+    render(
+      <MemoryRouter>
+        <ScheduleRemindersPage onSelectApplication={vi.fn()} />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText("System Design Interview")).toBeInTheDocument();
+    expect(screen.getByText(/Atlassian — Backend Engineer/)).toBeInTheDocument();
+    expect(screen.getByText(/Assessments, Interviews & Reminders/i)).toBeInTheDocument();
   });
 });

@@ -39,3 +39,10 @@ All tables use UUID string primary keys (except integer `email_categories`), exp
 21. **`recruitment_events`** — Chronological lifecycle events (`application_id` FK, `event_type`, `title`, `event_at`, `round_number`, `source_email_id` nullable FK, `extraction_record_id` nullable FK, `notes`).
 22. **`email_application_associations`** — Confidence-scored links and disambiguation candidates (`email_id` unique FK, `application_id` nullable FK, `confidence_score`, `confirmation_status`, `match_reasons_json`, `candidate_application_ids_json`).
 
+## Phase 6 Tables
+
+23. **`assessments`** — Tracked online/coding assessments (`user_id` FK, `application_id` FK, `source_email_id` nullable FK, `title`, `assessment_type`, `platform`, `assessment_link`, `deadline_at`, `source_timezone`, `duration_minutes`, `status`, `completed_at`, `notes`), unique on `(application_id, source_email_id)`.
+24. **`interviews`** — Tracked interview rounds (`user_id` FK, `application_id` FK, `source_email_id` nullable FK, `round_number`, `interview_type`, `title`, `scheduled_at`, `end_at`, `duration_minutes`, `source_timezone`, `meeting_link`, `location_or_mode`, `interviewer_name`, `interviewer_email`, `status`, `reschedule_count`, `previous_scheduled_at`, `cancellation_reason`), unique on `(application_id, source_email_id)`.
+25. **`reminders`** — Scheduled reminder rules (`user_id` FK, nullable FKs to `applications`, `assessments`, `interviews`, `reminder_type`, `title`, `message`, `trigger_at`, `offset_minutes`, `status`, `sent_at`, `dedupe_key` unique).
+26. **`notifications`** — In-app notification feed (`user_id` FK, `reminder_id` nullable FK, nullable entity FKs, `notification_type`, `severity`, `title`, `message`, `is_read`, `read_at`, `action_url`, `dedupe_key` unique, `created_at`).
+

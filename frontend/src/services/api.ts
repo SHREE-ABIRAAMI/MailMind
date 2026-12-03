@@ -31,6 +31,17 @@ import type {
   PendingAssociation,
   UnifiedTimelineItem,
 } from "../types/applications";
+import type {
+  AssessmentItem,
+  InterviewItem,
+  NotificationFeed,
+  NotificationItem,
+  ReminderDispatchResult,
+  ReminderItem,
+  ScheduleOverview,
+  ScheduleSyncResult,
+  TimezoneSetting,
+} from "../types/schedule";
 
 const API_BASE = "/api/v1";
 
@@ -357,5 +368,157 @@ export const mailmindApi = {
 
   getUnifiedTimeline: (limit = 100) =>
     requestJson<UnifiedTimelineItem[]>(`${API_BASE}/applications/timeline/all?limit=${limit}`),
+
+  // Phase 6: Assessments, Interviews, Reminders & Notifications
+  getScheduleOverview: () =>
+    requestJson<ScheduleOverview>(`${API_BASE}/schedule/overview`),
+
+  getTimezoneSetting: () =>
+    requestJson<TimezoneSetting>(`${API_BASE}/schedule/timezone`),
+
+  updateTimezoneSetting: (timezone: string) =>
+    requestJson<TimezoneSetting>(`${API_BASE}/schedule/timezone`, {
+      method: "PUT",
+      body: JSON.stringify({ timezone }),
+    }),
+
+  syncScheduleFromEmails: () =>
+    requestJson<ScheduleSyncResult>(`${API_BASE}/schedule/sync`, { method: "POST" }),
+
+  getAssessments: (status?: string) => {
+    const sp = status ? `?status=${encodeURIComponent(status)}` : "";
+    return requestJson<AssessmentItem[]>(`${API_BASE}/schedule/assessments${sp}`);
+  },
+
+  createAssessment: (payload: {
+    application_id: string;
+    title: string;
+    assessment_type?: string;
+    platform?: string;
+    assessment_link?: string;
+    deadline_at?: string;
+    source_timezone?: string;
+    duration_minutes?: number;
+    notes?: string;
+  }) =>
+    requestJson<AssessmentItem>(`${API_BASE}/schedule/assessments`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  completeAssessment: (assessmentId: string) =>
+    requestJson<AssessmentItem>(
+      `${API_BASE}/schedule/assessments/${encodeURIComponent(assessmentId)}/complete`,
+      { method: "POST" }
+    ),
+
+  cancelAssessment: (assessmentId: string) =>
+    requestJson<AssessmentItem>(
+      `${API_BASE}/schedule/assessments/${encodeURIComponent(assessmentId)}/cancel`,
+      { method: "POST" }
+    ),
+
+  getInterviews: (status?: string) => {
+    const sp = status ? `?status=${encodeURIComponent(status)}` : "";
+    return requestJson<InterviewItem[]>(`${API_BASE}/schedule/interviews${sp}`);
+  },
+
+  createInterview: (payload: {
+    application_id: string;
+    round_number?: number;
+    interview_type?: string;
+    title: string;
+    scheduled_at?: string;
+    duration_minutes?: number;
+    source_timezone?: string;
+    meeting_link?: string;
+    location_or_mode?: string;
+    interviewer_name?: string;
+    notes?: string;
+  }) =>
+    requestJson<InterviewItem>(`${API_BASE}/schedule/interviews`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  rescheduleInterview: (
+    interviewId: string,
+    payload: {
+      new_scheduled_at: string;
+      duration_minutes?: number;
+      source_timezone?: string;
+      meeting_link?: string;
+      reason?: string;
+    }
+  ) =>
+    requestJson<InterviewItem>(
+      `${API_BASE}/schedule/interviews/${encodeURIComponent(interviewId)}/reschedule`,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    ),
+
+  completeInterview: (interviewId: string) =>
+    requestJson<InterviewItem>(
+      `${API_BASE}/schedule/interviews/${encodeURIComponent(interviewId)}/complete`,
+      { method: "POST" }
+    ),
+
+  cancelInterview: (interviewId: string, reason?: string) =>
+    requestJson<InterviewItem>(
+      `${API_BASE}/schedule/interviews/${encodeURIComponent(interviewId)}/cancel`,
+      {
+        method: "POST",
+        body: JSON.stringify({ reason }),
+      }
+    ),
+
+  getReminders: (status?: string) => {
+    const sp = status ? `?status=${encodeURIComponent(status)}` : "";
+    return requestJson<ReminderItem[]>(`${API_BASE}/schedule/reminders${sp}`);
+  },
+
+  createReminder: (payload: {
+    application_id?: string;
+    assessment_id?: string;
+    interview_id?: string;
+    reminder_type?: string;
+    title: string;
+    message?: string;
+    trigger_at: string;
+    source_timezone?: string;
+  }) =>
+    requestJson<ReminderItem>(`${API_BASE}/schedule/reminders`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  dismissReminder: (reminderId: string) =>
+    requestJson<ReminderItem>(
+      `${API_BASE}/schedule/reminders/${encodeURIComponent(reminderId)}/dismiss`,
+      { method: "POST" }
+    ),
+
+  dispatchReminders: () =>
+    requestJson<ReminderDispatchResult>(`${API_BASE}/schedule/reminders/dispatch`, {
+      method: "POST",
+    }),
+
+  getNotifications: (unreadOnly = false) =>
+    requestJson<NotificationFeed>(
+      `${API_BASE}/schedule/notifications?unread_only=${String(unreadOnly)}`
+    ),
+
+  markNotificationRead: (notificationId: string) =>
+    requestJson<NotificationItem>(
+      `${API_BASE}/schedule/notifications/${encodeURIComponent(notificationId)}/read`,
+      { method: "POST" }
+    ),
+
+  markAllNotificationsRead: () =>
+    requestJson<{ marked_read: number }>(`${API_BASE}/schedule/notifications/read-all`, {
+      method: "POST",
+    }),
 };
 

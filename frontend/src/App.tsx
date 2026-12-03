@@ -15,13 +15,16 @@ import { ProfilePage } from "./pages/ProfilePage";
 import { RecommendedJobsPage } from "./pages/RecommendedJobsPage";
 import { RecruitmentIntelPage } from "./pages/RecruitmentIntelPage";
 import { RecruitmentTimelinePage } from "./pages/RecruitmentTimelinePage";
+import { ScheduleRemindersPage } from "./pages/ScheduleRemindersPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { mailmindApi } from "./services/api";
 import type { Category, DashboardOverview } from "./types/email";
+import type { NotificationFeed } from "./types/schedule";
 
 export const App: React.FC = () => {
   const [overview, setOverview] = useState<DashboardOverview | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
+  const [notificationFeed, setNotificationFeed] = useState<NotificationFeed | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [syncing, setSyncing] = useState(false);
@@ -34,12 +37,16 @@ export const App: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const [ov, cats] = await Promise.all([
+      const [ov, cats, notifs] = await Promise.all([
         mailmindApi.getOverview(),
         mailmindApi.getCategories(),
+        mailmindApi.getNotifications(false).catch(() => null),
       ]);
       setOverview(ov);
       setCategories(cats);
+      if (notifs) {
+        setNotificationFeed(notifs);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to connect to backend API.");
     } finally {
@@ -65,12 +72,28 @@ export const App: React.FC = () => {
     }
   };
 
+  const refreshNotifications = useCallback(() => {
+    mailmindApi
+      .getNotifications(false)
+      .then(setNotificationFeed)
+      .catch(() => {
+        // ignore background notification poll errors
+      });
+  }, []);
+
   return (
     <BrowserRouter>
       <AppLayout
         gmailStatus={overview?.connected_account ?? null}
         syncing={syncing}
         onTriggerSync={() => handleTriggerSync(false)}
+        notificationFeed={notificationFeed}
+        onMarkNotificationRead={(id) =>
+          void mailmindApi.markNotificationRead(id).then(refreshNotifications)
+        }
+        onMarkAllNotificationsRead={() =>
+          void mailmindApi.markAllNotificationsRead().then(refreshNotifications)
+        }
       >
         <Routes>
           <Route
@@ -139,6 +162,16 @@ export const App: React.FC = () => {
               <RecruitmentTimelinePage
                 onSelectApplication={setSelectedApplicationId}
                 onSelectEmail={setSelectedEmailId}
+              />
+            }
+          />
+          <Route
+            path="/schedule"
+            element={
+              <ScheduleRemindersPage
+                onSelectApplication={setSelectedApplicationId}
+                onNotificationsUpdated={refreshNotifications}
+                refreshToken={refreshToken}
               />
             }
           />

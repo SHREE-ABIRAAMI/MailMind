@@ -181,6 +181,10 @@ def _apply_extraction_to_application_timeline(
         metadata={"intent": intent, "interview_date": fields.get("interview_date")},
     )
 
+    from app.services.schedule_service import sync_extraction_to_schedule
+
+    sync_extraction_to_schedule(app_repo.db, app, extraction)
+
 
 def create_user_confirmed_application(
     db: Session, payload: ApplicationCreateRequest
@@ -614,3 +618,4 @@ def get_unified_timeline(db: Session, limit: int = 100) -> List[UnifiedTimelineI
         )
         for ev, app in rows
     ]
+

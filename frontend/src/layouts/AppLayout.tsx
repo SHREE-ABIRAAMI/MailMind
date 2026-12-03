@@ -1,8 +1,10 @@
 import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   BarChart3,
+  Bell,
   Briefcase,
+  CalendarClock,
   ClipboardList,
   FileSearch,
   GitCommitHorizontal,
@@ -19,11 +21,15 @@ import {
   X,
 } from "lucide-react";
 import type { GmailAccountStatus } from "../types/email";
+import type { NotificationFeed } from "../types/schedule";
 
 interface AppLayoutProps {
   gmailStatus: GmailAccountStatus | null;
   syncing: boolean;
   onTriggerSync: () => void;
+  notificationFeed?: NotificationFeed | null;
+  onMarkNotificationRead?: (id: string) => void;
+  onMarkAllNotificationsRead?: () => void;
   children: React.ReactNode;
 }
 
@@ -34,6 +40,7 @@ const navItems = [
   { to: "/recruitment", label: "Recruitment Intel", icon: FileSearch },
   { to: "/applications", label: "Applications", icon: ClipboardList },
   { to: "/timeline", label: "Recruitment Timeline", icon: GitCommitHorizontal },
+  { to: "/schedule", label: "Schedule & Reminders", icon: CalendarClock },
   { to: "/jobs", label: "Job Discovery", icon: Briefcase },
   { to: "/recommended", label: "Recommended Jobs", icon: Sparkles },
   { to: "/profile", label: "Candidate Profile", icon: UserCheck },
@@ -46,9 +53,15 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
   gmailStatus,
   syncing,
   onTriggerSync,
+  notificationFeed,
+  onMarkNotificationRead,
+  onMarkAllNotificationsRead,
   children,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [bellOpen, setBellOpen] = useState(false);
+  const navigate = useNavigate();
+  const unreadCount = notificationFeed?.unread_count ?? 0;
 
   const sidebarContent = (
     <div className="flex h-full flex-col bg-slate-900 text-slate-100">
@@ -58,7 +71,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
         </div>
         <div>
           <span className="block text-base font-bold tracking-tight text-white">MailMind</span>
-          <span className="block text-[11px] text-slate-400">Phase 5 • Application Lifecycle</span>
+          <span className="block text-[11px] text-slate-400">Phase 6 • Schedule &amp; Reminders</span>
         </div>
       </div>
 
@@ -154,6 +167,80 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
           </div>
 
           <div className="flex items-center gap-3">
+            <div className="relative">
+              <button
+                type="button"
+                aria-label="Notifications"
+                onClick={() => setBellOpen((o) => !o)}
+                className="relative rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50"
+              >
+                <Bell className="h-4 w-4" />
+                {unreadCount > 0 && (
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">
+                    {unreadCount}
+                  </span>
+                )}
+              </button>
+
+              {bellOpen && (
+                <div className="absolute right-0 mt-2 w-80 rounded-xl border border-slate-200 bg-white shadow-lg z-30">
+                  <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2.5">
+                    <span className="text-xs font-bold text-slate-900">
+                      Notifications ({unreadCount} unread)
+                    </span>
+                    {unreadCount > 0 && onMarkAllNotificationsRead && (
+                      <button
+                        type="button"
+                        onClick={onMarkAllNotificationsRead}
+                        className="text-[11px] font-semibold text-brand-600 hover:underline"
+                      >
+                        Mark all read
+                      </button>
+                    )}
+                  </div>
+                  <div className="max-h-64 overflow-y-auto divide-y divide-slate-100">
+                    {(notificationFeed?.items ?? []).slice(0, 6).map((n) => (
+                      <div
+                        key={n.id}
+                        className={`px-3.5 py-2.5 text-xs ${n.is_read ? "bg-white" : "bg-brand-50/40"}`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="font-semibold text-slate-800">{n.title}</span>
+                          {!n.is_read && onMarkNotificationRead && (
+                            <button
+                              type="button"
+                              onClick={() => onMarkNotificationRead(n.id)}
+                              className="shrink-0 text-[10px] font-semibold text-brand-600 hover:underline"
+                            >
+                              Read
+                            </button>
+                          )}
+                        </div>
+                        <p className="mt-0.5 text-[11px] text-slate-500 line-clamp-2">{n.message}</p>
+                      </div>
+                    ))}
+                    {(notificationFeed?.items ?? []).length === 0 && (
+                      <p className="px-3.5 py-5 text-center text-xs text-slate-400">
+                        No alerts yet.
+                      </p>
+                    )}
+                  </div>
+                  <div className="border-t border-slate-100 px-3.5 py-2 text-right">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setBellOpen(false);
+                        navigate("/schedule");
+                      }}
+                      className="text-xs font-semibold text-brand-600 hover:underline"
+                    >
+                      Open Schedule &amp; Reminders
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
             <button
               type="button"
               onClick={onTriggerSync}

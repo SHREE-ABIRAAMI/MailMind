@@ -4,7 +4,7 @@
 
 MailMind connects to a real Gmail account via official Google OAuth 2.0, synchronizes emails incrementally, classifies communications across 12 categories using a multi-label ML/NLP pipeline, preserves user corrections without overwriting prediction history, and surfaces real-time inbox intelligence in a React + TypeScript dashboard.
 
-## Current Status: Phase 5 — Unified Job Application Lifecycle Management
+## Current Status: Phase 6 — Assessment, Interview, and Reminder Management
 
 - **Backend:** Python 3.13, FastAPI, SQLAlchemy 2.0, Alembic, APScheduler, `dateparser`, Uvicorn
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Recharts
@@ -77,5 +77,6 @@ npm run build
 - [Job Matching Methodology](docs/JOB_MATCHING_METHODOLOGY.md)
 - [Recruitment Extraction Architecture](docs/RECRUITMENT_EXTRACTION.md)
 - [Application Lifecycle & Linking](docs/APPLICATION_LIFECYCLE.md)
+- [Schedule, Timezones & Reminders](docs/SCHEDULE_REMINDERS.md)
 - [REST API Reference](docs/API_REFERENCE.md)
 

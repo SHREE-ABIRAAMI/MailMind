@@ -31,6 +31,12 @@ from app.models.matching_models import (
     UserProfile,
     UserSkill,
 )
+from app.models.schedule_models import (
+    Assessment,
+    Interview,
+    Notification,
+    Reminder,
+)
 
 __all__ = [
     "Base",
@@ -56,5 +62,9 @@ __all__ = [
     "Application",
     "RecruitmentEvent",
     "EmailApplicationAssociation",
+    "Assessment",
+    "Interview",
+    "Reminder",
+    "Notification",
 ]
 

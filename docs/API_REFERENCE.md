@@ -61,3 +61,12 @@ Interactive OpenAPI docs: `http://127.0.0.1:8000/docs`
 - `GET /api/v1/applications/timeline/all` — Chronological timeline across all tracked applications.
 - `GET /api/v1/ml/application-linking-evaluation` — Offline precision, recall, and false association rate metrics.
 
+## Schedule, Reminders & Notifications (`/api/v1/schedule`)
+- `GET /api/v1/schedule/overview` — Upcoming interviews, active assessments, overdue count, pending reminder count, unread notifications, and active user timezone.
+- `GET /api/v1/schedule/timezone` & `PUT /api/v1/schedule/timezone` — Read and update the user's preferred IANA display timezone (`ZoneInfo` validated).
+- `POST /api/v1/schedule/sync` — Idempotently project linked recruitment extractions onto assessments, interviews, reschedules, cancellations, and reminders.
+- `GET /api/v1/schedule/assessments`, `POST /api/v1/schedule/assessments`, `PATCH /api/v1/schedule/assessments/{id}`, `POST /api/v1/schedule/assessments/{id}/complete`, `POST /api/v1/schedule/assessments/{id}/cancel` — Manage online/coding assessments and deadlines.
+- `GET /api/v1/schedule/interviews`, `POST /api/v1/schedule/interviews`, `PATCH /api/v1/schedule/interviews/{id}`, `POST /api/v1/schedule/interviews/{id}/reschedule`, `POST /api/v1/schedule/interviews/{id}/complete`, `POST /api/v1/schedule/interviews/{id}/cancel` — Manage interview rounds, rescheduling history, and cancellations.
+- `GET /api/v1/schedule/reminders`, `POST /api/v1/schedule/reminders`, `POST /api/v1/schedule/reminders/{id}/dismiss`, `POST /api/v1/schedule/reminders/dispatch` — List/create/dismiss reminders and run duplicate-safe overdue + due-reminder sweep.
+- `GET /api/v1/schedule/notifications`, `POST /api/v1/schedule/notifications/{id}/read`, `POST /api/v1/schedule/notifications/read-all` — Inspect and mark in-app notifications read.
+
