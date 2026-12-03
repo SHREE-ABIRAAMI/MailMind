@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Safe email HTML container styles */
+.email-html-frame a {
+  color: #4f46e5;
+  text-decoration: underline;
+}
+.email-html-frame p {
+  margin-bottom: 0.75rem;
+}
+.email-html-frame ul,
+.email-html-frame ol {
+  padding-left: 1.25rem;
+  margin-bottom: 0.75rem;
+}

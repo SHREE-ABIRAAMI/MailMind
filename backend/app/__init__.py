@@ -1,0 +1,1 @@
+"""MailMind backend package."""

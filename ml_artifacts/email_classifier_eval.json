@@ -1,0 +1,1049 @@
+{
+  "model_version": "mailmind-email-clf-v1.0",
+  "dataset_path": "/home/shree/Final Projects/Resume 2/MailMind/data/email_classification_dataset.csv",
+  "total_samples": 322,
+  "train_samples": 256,
+  "test_samples": 66,
+  "split_strategy": "StratifiedGroupKFold(n_splits=5, group_id_disjoint=True)",
+  "selected_model": "OneVsRest-LogisticRegression",
+  "classes": [
+    "personal",
+    "recruitment",
+    "promotions",
+    "finance",
+    "education",
+    "shopping",
+    "travel",
+    "professional",
+    "social",
+    "security",
+    "spam",
+    "others"
+  ],
+  "baseline_comparison": [
+    {
+      "model_name": "OneVsRest-ComplementNB",
+      "test_samples": 66,
+      "primary_accuracy": 0.6667,
+      "primary_macro_precision": 0.7821,
+      "primary_macro_recall": 0.6611,
+      "primary_macro_f1": 0.6432,
+      "multilabel_micro_f1": 0.6429,
+      "multilabel_macro_f1": 0.6177,
+      "multilabel_hamming_loss": 0.0631,
+      "per_category_report": {
+        "personal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 6
+        },
+        "recruitment": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1_score": 0.9333,
+          "support": 7
+        },
+        "promotions": {
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1_score": 0.9091,
+          "support": 5
+        },
+        "finance": {
+          "precision": 0.2941,
+          "recall": 1.0,
+          "f1_score": 0.4545,
+          "support": 5
+        },
+        "education": {
+          "precision": 0.75,
+          "recall": 0.5,
+          "f1_score": 0.6,
+          "support": 6
+        },
+        "shopping": {
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1_score": 0.5455,
+          "support": 6
+        },
+        "travel": {
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1_score": 0.9091,
+          "support": 5
+        },
+        "professional": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1_score": 0.6,
+          "support": 5
+        },
+        "social": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1_score": 0.3333,
+          "support": 5
+        },
+        "security": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1_score": 0.6,
+          "support": 5
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1_score": 0.5,
+          "support": 6
+        },
+        "others": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1_score": 0.3333,
+          "support": 5
+        }
+      },
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          3,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          3,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "model_name": "OneVsRest-LogisticRegression",
+      "test_samples": 66,
+      "primary_accuracy": 0.7727,
+      "primary_macro_precision": 0.8245,
+      "primary_macro_recall": 0.7714,
+      "primary_macro_f1": 0.7562,
+      "multilabel_micro_f1": 0.7534,
+      "multilabel_macro_f1": 0.7443,
+      "multilabel_hamming_loss": 0.0455,
+      "per_category_report": {
+        "personal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 6
+        },
+        "recruitment": {
+          "precision": 1.0,
+          "recall": 0.8571,
+          "f1_score": 0.9231,
+          "support": 7
+        },
+        "promotions": {
+          "precision": 0.7143,
+          "recall": 1.0,
+          "f1_score": 0.8333,
+          "support": 5
+        },
+        "finance": {
+          "precision": 0.4545,
+          "recall": 1.0,
+          "f1_score": 0.625,
+          "support": 5
+        },
+        "education": {
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1_score": 0.5455,
+          "support": 6
+        },
+        "shopping": {
+          "precision": 0.75,
+          "recall": 0.5,
+          "f1_score": 0.6,
+          "support": 6
+        },
+        "travel": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1_score": 0.8889,
+          "support": 5
+        },
+        "professional": {
+          "precision": 0.625,
+          "recall": 1.0,
+          "f1_score": 0.7692,
+          "support": 5
+        },
+        "social": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1_score": 0.6667,
+          "support": 5
+        },
+        "security": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1_score": 0.8889,
+          "support": 5
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 6
+        },
+        "others": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1_score": 0.3333,
+          "support": 5
+        }
+      },
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          3,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "model_name": "OneVsRest-CalibratedLinearSVC",
+      "test_samples": 66,
+      "primary_accuracy": 0.7576,
+      "primary_macro_precision": 0.7782,
+      "primary_macro_recall": 0.7548,
+      "primary_macro_f1": 0.7443,
+      "multilabel_micro_f1": 0.75,
+      "multilabel_macro_f1": 0.7408,
+      "multilabel_hamming_loss": 0.0455,
+      "per_category_report": {
+        "personal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 6
+        },
+        "recruitment": {
+          "precision": 0.8571,
+          "recall": 0.8571,
+          "f1_score": 0.8571,
+          "support": 7
+        },
+        "promotions": {
+          "precision": 0.7143,
+          "recall": 1.0,
+          "f1_score": 0.8333,
+          "support": 5
+        },
+        "finance": {
+          "precision": 0.4167,
+          "recall": 1.0,
+          "f1_score": 0.5882,
+          "support": 5
+        },
+        "education": {
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1_score": 0.5455,
+          "support": 6
+        },
+        "shopping": {
+          "precision": 0.75,
+          "recall": 0.5,
+          "f1_score": 0.6,
+          "support": 6
+        },
+        "travel": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1_score": 0.8889,
+          "support": 5
+        },
+        "professional": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1_score": 0.6667,
+          "support": 5
+        },
+        "social": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1_score": 0.6667,
+          "support": 5
+        },
+        "security": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 5
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 6
+        },
+        "others": {
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1_score": 0.2857,
+          "support": 5
+        }
+      },
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          3,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "selected_model_metrics": {
+    "model_name": "OneVsRest-LogisticRegression",
+    "test_samples": 66,
+    "primary_accuracy": 0.7727,
+    "primary_macro_precision": 0.8245,
+    "primary_macro_recall": 0.7714,
+    "primary_macro_f1": 0.7562,
+    "multilabel_micro_f1": 0.7534,
+    "multilabel_macro_f1": 0.7443,
+    "multilabel_hamming_loss": 0.0455,
+    "per_category_report": {
+      "personal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 6
+      },
+      "recruitment": {
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1_score": 0.9231,
+        "support": 7
+      },
+      "promotions": {
+        "precision": 0.7143,
+        "recall": 1.0,
+        "f1_score": 0.8333,
+        "support": 5
+      },
+      "finance": {
+        "precision": 0.4545,
+        "recall": 1.0,
+        "f1_score": 0.625,
+        "support": 5
+      },
+      "education": {
+        "precision": 0.6,
+        "recall": 0.5,
+        "f1_score": 0.5455,
+        "support": 6
+      },
+      "shopping": {
+        "precision": 0.75,
+        "recall": 0.5,
+        "f1_score": 0.6,
+        "support": 6
+      },
+      "travel": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1_score": 0.8889,
+        "support": 5
+      },
+      "professional": {
+        "precision": 0.625,
+        "recall": 1.0,
+        "f1_score": 0.7692,
+        "support": 5
+      },
+      "social": {
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1_score": 0.6667,
+        "support": 5
+      },
+      "security": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1_score": 0.8889,
+        "support": 5
+      },
+      "spam": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 6
+      },
+      "others": {
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1_score": 0.3333,
+        "support": 5
+      }
+    },
+    "confusion_matrix": [
+      [
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        3,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "limitations": [
+    "Baseline model trained on curated representative development emails across 12 categories.",
+    "Real user inbox vocabulary and sender domains vary; user corrections are logged in user_classification_corrections for incremental retraining."
+  ]
+}
